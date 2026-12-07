@@ -3,6 +3,7 @@ const __ = require('./_internal/placeholder')
 const curry2 = require('./_internal/curry2')
 const isArray = require('./_internal/isArray')
 const arrayEvery = require('./_internal/arrayEvery')
+const mapEvery = require('./_internal/mapEvery')
 const iteratorEvery = require('./_internal/iteratorEvery')
 const asyncIteratorEvery = require('./_internal/asyncIteratorEvery')
 const objectValues = require('./_internal/objectValues')
@@ -16,7 +17,11 @@ const _every = function (collection, predicate) {
     return arrayEvery(collection, predicate)
   }
   if (collection == null) {
-    return predicate(collection)
+    throw new TypeError("collection")
+  }
+
+  if (collection.constructor == Map) {
+    return mapEvery(collection, predicate)
   }
 
   if (typeof collection[symbolIterator] == 'function') {
@@ -27,9 +32,7 @@ const _every = function (collection, predicate) {
       collection[symbolAsyncIterator](), predicate, new Set()
     )
   }
-  if (typeof collection.reduce == 'function') {
-    return collection.reduce(reducerEvery(predicate), true)
-  }
+
   if (collection.constructor == Object) {
     return arrayEvery(objectValues(collection), predicate)
   }
@@ -41,7 +44,7 @@ const _every = function (collection, predicate) {
  *
  * @synopsis
  * ```coffeescript [specscript]
- * type Foldable = Array|Set|Map|Generator|AsyncGenerator|{ reduce: function }|Object
+ * type Foldable = Array|Set|Map|Iterator|AsyncGenerator|Object
  * type Predicate = any=>Promise|boolean
  *
  * every(foldable Foldable, predicate Predicate) -> booleanResult Promise|boolean
@@ -71,10 +74,41 @@ const _every = function (collection, predicate) {
  *  * `array`
  *  * `set`
  *  * `map`
- *  * `generator`
- *  * `async generator`
- *  * `object with .reduce method`
+ *  * `iterator`
+ *  * `async iterator`
  *  * `object`
+ *
+ * The predicate function signature varies by the data type of the provided foldable.
+ *
+ * If the foldable is an array:
+ * ```coffeescript [specscript]
+ * predicate(item any, index number, foldable Array) -> bool Promise|boolean
+ * ```
+ *
+ * If the foldable is a set:
+ * ```coffeescript [specscript]
+ * predicate(item any, item any, foldable Set) -> bool Promise|boolean
+ * ```
+ *
+ * If the foldable is a map:
+ * ```coffeescript [specscript]
+ * predicate(value any, key any, m Map) -> bool Promise|boolean
+ * ```
+ *
+ * If the foldable is an iterator:
+ * ```coffeescript [specscript]
+ * predicate(item any, undefined, iter Iterator) -> bool Promise|any
+ * ```
+ *
+ * If the foldable is an async iterator:
+ * ```coffeescript [specscript]
+ * predicate(item any, undefined, iter AsyncIterator) -> bool Promise|any
+ * ```
+ *
+ * If the foldable is a plain object:
+ * ```coffeescript [specscript]
+ * predicate(value any, key string, o Object) -> bool Promise|boolean
+ * ```
  *
  * `every` supports a lazy interface for composability.
  *
@@ -90,6 +124,18 @@ const _every = function (collection, predicate) {
  *
  * ```javascript [playground]
  * every(Promise.resolve([1, 2, 3, 4, 5]), n => n < 6).then(console.log)
+ * ```
+ *
+ * For Map datatypes, `every` iterates over values instead of entries.
+ *
+ * ```javascript [playground]
+ * const m = new Map()
+ * m.set('a', 1)
+ * m.set('b', 2)
+ * m.set('c', 3)
+ *
+ * const bool = every(m, n => n > 0)
+ * console.log(bool)
  * ```
  *
  * See also:

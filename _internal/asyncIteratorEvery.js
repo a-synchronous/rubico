@@ -29,7 +29,7 @@ const asyncIteratorEvery = async function (
       }
     }
 
-    const predication = predicate(iteration.value)
+    const predication = predicate(iteration.value, undefined, asyncIterator)
     if (isPromise(predication)) {
       promises.add(SelfReferencingPromise(predication))
     } else if (!predication) {

@@ -15,7 +15,7 @@ const callPropUnary = require('./callPropUnary')
 const iteratorEvery = function (iterator, predicate) {
   const promises = []
   for (const element of iterator) {
-    const predication = predicate(element)
+    const predication = predicate(element, undefined, iterator)
     if (isPromise(predication)) {
       promises.push(predication)
     } else if (!predication) {

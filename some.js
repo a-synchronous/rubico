@@ -4,6 +4,7 @@ const curry2 = require('./_internal/curry2')
 const isArray = require('./_internal/isArray')
 const objectValues = require('./_internal/objectValues')
 const arraySome = require('./_internal/arraySome')
+const mapSome = require('./_internal/mapSome')
 const iteratorSome = require('./_internal/iteratorSome')
 const asyncIteratorSome = require('./_internal/asyncIteratorSome')
 const reducerSome = require('./_internal/reducerSome')
@@ -16,8 +17,13 @@ const _some = function (collection, predicate) {
     return arraySome(collection, predicate)
   }
   if (collection == null) {
-    return predicate(collection)
+    throw new TypeError("collection")
   }
+
+  if (collection.constructor == Map) {
+    return mapSome(collection, predicate)
+  }
+
   if (typeof collection[symbolIterator] == 'function') {
     return iteratorSome(collection[symbolIterator](), predicate)
   }
@@ -26,9 +32,7 @@ const _some = function (collection, predicate) {
       collection[symbolAsyncIterator](), predicate, new Set()
     )
   }
-  if (typeof collection.reduce == 'function') {
-    return collection.reduce(reducerSome(predicate), false)
-  }
+
   if (collection.constructor == Object) {
     return arraySome(objectValues(collection), predicate)
   }
@@ -40,7 +44,7 @@ const _some = function (collection, predicate) {
  *
  * @synopsis
  * ```coffeescript [specscript]
- * type Foldable = Array|Set|Map|Generator|AsyncGenerator|{ reduce: function }|Object
+ * type Foldable = Array|Set|Map|Iterator|AsyncIterator|Object
  * type Predicate = any=>Promise|boolean
  *
  * some(foldable Promise|Foldable, predicate Predicate) -> booleanResult Promise|boolean
@@ -64,10 +68,41 @@ const _some = function (collection, predicate) {
  *  * `array`
  *  * `set`
  *  * `map`
- *  * `generator`
- *  * `async generator`
- *  * `object with .reduce method`
+ *  * `iterator`
+ *  * `async iterator`
  *  * `object`
+ *
+ * The predicate function signature varies by the data type of the provided foldable.
+ *
+ * If the foldable is an array:
+ * ```coffeescript [specscript]
+ * predicate(item any, index number, foldable Array) -> bool Promise|boolean
+ * ```
+ *
+ * If the foldable is a set:
+ * ```coffeescript [specscript]
+ * predicate(item any, item any, foldable Set) -> bool Promise|boolean
+ * ```
+ *
+ * If the foldable is a map:
+ * ```coffeescript [specscript]
+ * predicate(value any, key any, m Map) -> bool Promise|boolean
+ * ```
+ *
+ * If the foldable is an iterator:
+ * ```coffeescript [specscript]
+ * predicate(item any, undefined, iter Iterator) -> bool Promise|any
+ * ```
+ *
+ * If the foldable is an async iterator:
+ * ```coffeescript [specscript]
+ * predicate(item any, undefined, iter AsyncIterator) -> bool Promise|any
+ * ```
+ *
+ * If the foldable is a plain object:
+ * ```coffeescript [specscript]
+ * predicate(value any, key string, o Object) -> bool Promise|boolean
+ * ```
  *
  * `some` supports a lazy interface for composability.
  *
@@ -83,6 +118,18 @@ const _some = function (collection, predicate) {
  *
  * ```javascript [playground]
  * some(Promise.resolve([1, 2, 3, 4, 5]), n => n > 6).then(console.log)
+ * ```
+ *
+ * For Map datatypes, `some` iterates over values instead of entries.
+ *
+ * ```javascript [playground]
+ * const m = new Map()
+ * m.set('a', 1)
+ * m.set('b', 2)
+ * m.set('c', 3)
+ *
+ * const bool = some(m, n => n > 2)
+ * console.log(bool)
  * ```
  *
  * See also:

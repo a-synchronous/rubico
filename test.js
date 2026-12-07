@@ -243,26 +243,6 @@ MockDuplexStream.prototype = {
   },
 }
 
-const AsyncMockFoldable = function (values) {
-  this.values = values
-}
-
-AsyncMockFoldable.prototype = {
-  async reduce(reducer, init) {
-    return this.values.reduce(reducer, init)
-  },
-}
-
-const MockFoldable = function (values) {
-  this.values = values
-}
-
-MockFoldable.prototype = {
-  reduce(reducer, init) {
-    return this.values.reduce(reducer, init)
-  },
-}
-
 describe('rubico', () => {
   describe('pipe', () => {
     it('executes immediately when passed any amount of arguments before the array of functions', async () => {
@@ -3236,9 +3216,6 @@ flatMap(
       const duplicateBigInt64Array = value => new BigInt64Array([value, value])
       const duplicateReadableStream = value => binaryToReadableStream(Buffer.from([value, value]))
       const duplicateBuffer = value => Buffer.from([value, value])
-      const duplicateMockFoldable = value => new MockFoldable([value, value])
-      const duplicateAsyncMockFoldable = value => new AsyncMockFoldable([value, value])
-      const duplicateMockFoldableObjects = value => new MockFoldable([{ [value * 10]: value }, { [value * 100]: value }])
 
       const DuplicateArray = function (value) {
         this.value = value
@@ -3310,10 +3287,6 @@ flatMap(
         [numbersArray, async(AsyncDuplicateArrayFlatMap), numbersArray.map(duplicateArray)],
         [numbersArray, Identity.of, numbersArray],
         [numbersArray, async(Identity.of), numbersArray],
-        [numbersArray, duplicateMockFoldable, numbersDuplicates],
-        [numbersArray, async(duplicateMockFoldable), numbersDuplicates],
-        [numbersArray, duplicateAsyncMockFoldable, numbersDuplicates],
-        [numbersArray, async(duplicateAsyncMockFoldable), numbersDuplicates],
         [numbersArray, duplicateObject, numbersDuplicates],
         [numbersArray, async(duplicateObject), numbersDuplicates],
         [numbersArray, duplicateString, ['1', '1', '2', '2', '3', '3', '4', '4', '5', '5']],
@@ -3353,10 +3326,6 @@ flatMap(
         [alphabetString, async(DuplicateArray.of), 'a,ab,bc,cd,de,e'],
         [alphabetString, Identity.of, alphabetString],
         [alphabetString, async(Identity.of), alphabetString],
-        [alphabetString, duplicateMockFoldable, 'aabbccddee'],
-        [alphabetString, async(duplicateMockFoldable), 'aabbccddee'],
-        [alphabetString, duplicateAsyncMockFoldable, 'aabbccddee'],
-        [alphabetString, async(duplicateAsyncMockFoldable), 'aabbccddee'],
         [alphabetString, duplicateObjectString, 'aabbccddee'],
         [alphabetString, async(duplicateObjectString), 'aabbccddee'],
         [alphabetString, duplicateString, 'aabbccddee'],
@@ -3372,10 +3341,6 @@ flatMap(
         [numbersSet, async(DuplicateArray.of), new Set([...numbersSet].map(duplicateArray))],
         [numbersSet, Identity.of, numbersSet],
         [numbersSet, async(Identity.of), numbersSet],
-        [numbersSet, duplicateMockFoldable, numbersSet],
-        [numbersSet, async(duplicateMockFoldable), numbersSet],
-        [numbersSet, duplicateAsyncMockFoldable, numbersSet],
-        [numbersSet, async(duplicateAsyncMockFoldable), numbersSet],
         [numbersSet, duplicateObject, numbersSet],
         [numbersSet, async(duplicateObject), numbersSet],
         [numbersSet, setWithAyo, new Set([1, 2, 3, 4, 5, 'ayo'])],
@@ -3423,12 +3388,6 @@ flatMap(
         [numbersGeneratorFunction(), async(Identity.of), numbersArray.map(Identity.of), async function (expected, actual) {
           assert.deepEqual(await Promise.all(actual), expected) // flatten will only see promises, so async does not get flattened
         }],
-        [numbersGeneratorFunction(), duplicateMockFoldable, numbersDuplicates, function (expected, actual) {
-          assert.deepEqual([...actual], expected)
-        }],
-        [numbersGeneratorFunction(), async(duplicateMockFoldable), numbersArray.map(duplicateMockFoldable), async function (expected, actual) {
-          assert.deepEqual(await Promise.all(actual), expected) // flatten will only see promises, so async does not get flattened
-        }],
         [numbersGeneratorFunction(), duplicateObject, numbersDuplicates, function (expected, actual) {
           assert.deepEqual([...actual], expected)
         }],
@@ -3459,16 +3418,6 @@ flatMap(
         }],
 
         [asyncNumbersGeneratorFunction(), async(DuplicateArray.of), numbersArray.map(duplicateArray), async function (expected, actual) {
-          const actualArray = []
-          for await (const element of actual) actualArray.push(element)
-          assert.deepEqual(actualArray, expected)
-        }],
-        [asyncNumbersGeneratorFunction(), duplicateMockFoldable, numbersDuplicates, async function (expected, actual) {
-          const actualArray = []
-          for await (const element of actual) actualArray.push(element)
-          assert.deepEqual(actualArray, expected)
-        }],
-        [asyncNumbersGeneratorFunction(), async(duplicateMockFoldable), numbersDuplicates, async function (expected, actual) {
           const actualArray = []
           for await (const element of actual) actualArray.push(element)
           assert.deepEqual(actualArray, expected)
@@ -3541,11 +3490,6 @@ flatMap(
         [numbersObject, async(duplicateReadableStream), { 0: 5, 1: 5 }],
         [numbersObject, duplicateObjectString, { 1: 1, 11: 1, 2: 2, 22: 2, 3: 3, 33: 3, 4: 4, 44: 4, 5: 5, 55: 5 }],
         [numbersObject, async(duplicateObjectString), { 1: 1, 11: 1, 2: 2, 22: 2, 3: 3, 33: 3, 4: 4, 44: 4, 5: 5, 55: 5 }],
-        [numbersObject, duplicateMockFoldable, {}],
-        [numbersObject, duplicateAsyncMockFoldable, {}],
-        [numbersObject, async(duplicateMockFoldable), {}],
-        [numbersObject, duplicateMockFoldableObjects, { 10: 1, 100: 1, 20: 2, 200: 2, 30: 3, 300: 3, 40: 4, 400: 4, 50: 5, 500: 5 }],
-        [numbersObject, async(duplicateMockFoldableObjects), { 10: 1, 100: 1, 20: 2, 200: 2, 30: 3, 300: 3, 40: 4, 400: 4, 50: 5, 500: 5 }],
         [numbersObject, DuplicateObject.of, { 10: 1, 100: 1, 20: 2, 200: 2, 30: 3, 300: 3, 40: 4, 400: 4, 50: 5, 500: 5 }],
         [numbersObject, async(DuplicateObject.of), { 10: 1, 100: 1, 20: 2, 200: 2, 30: 3, 300: 3, 40: 4, 400: 4, 50: 5, 500: 5 }],
         [numbersObject, AsyncDuplicateObject, { 10: 1, 100: 1, 20: 2, 200: 2, 30: 3, 300: 3, 40: 4, 400: 4, 50: 5, 500: 5 }],
@@ -4320,6 +4264,10 @@ flatMap(
 
     const numbersArray = [1, 2, 3, 4, 5]
     const evenNumbersArray = [2, 4, 6, 8, 10]
+    const lastNumberOddArray = [2, 4, 6, 8, 9]
+    const numbersMap = new Map([["a", 1], ["b", 2], ["c", 3], ["d", 4], ["e", 5]])
+    const evenNumbersMap = new Map([["a", 2], ["b", 4], ["c", 6], ["d", 8], ["e", 10]])
+    const lastNumberOddMap = new Map([["a", 2], ["b", 4], ["c", 6], ["d", 8], ["e", 9]])
     const numbersGenerator = function* () {
       yield 1; yield 2; yield 3; yield 4; yield 5
     }
@@ -4335,25 +4283,41 @@ flatMap(
     const isOdd = number => number % 2 == 1
     const variadicAsyncIsOdd = number => number % 2 == 1 ? Promise.resolve(true) : false
     const variadicAsyncIsEven = number => number % 2 == 0 ? Promise.resolve(true) : false
+    function FirstAsyncIsOdd() {
+      let first = true
+      return function firstAsyncIsOdd(number) {
+        if (first) {
+          first = false
+          return Promise.resolve(isOdd(number))
+        }
+        return isOdd(number)
+      }
+    }
 
     const cases = [
       [isOdd, [2, 3, 4], true],
       [async(isOdd), [2, 3, 4], true],
-      [isOdd, new MockFoldable([2, 3, 4]), true],
+
       [isOdd, numbersArray, true],
       [isOdd, evenNumbersArray, false],
-      [isOdd, new MockFoldable(numbersArray), true],
-      [isOdd, new MockFoldable(evenNumbersArray), false],
-      [isOdd, new AsyncMockFoldable(numbersArray), true],
-      [isOdd, new AsyncMockFoldable(evenNumbersArray), false],
-      [async(isOdd), new MockFoldable(numbersArray), true],
-      [async(isOdd), new MockFoldable(evenNumbersArray), false],
-      [async(isOdd), new AsyncMockFoldable(numbersArray), true],
-      [async(isOdd), new AsyncMockFoldable(evenNumbersArray), false],
       [variadicAsyncIsOdd, numbersArray, true],
       [variadicAsyncIsOdd, evenNumbersArray, false],
+      [FirstAsyncIsOdd(), numbersArray, true],
+      [FirstAsyncIsOdd(), evenNumbersArray, false],
+      [FirstAsyncIsOdd(), lastNumberOddArray, true],
       [async(isOdd), numbersArray, true],
       [async(isOdd), evenNumbersArray, false],
+
+      [isOdd, numbersMap, true],
+      [isOdd, evenNumbersMap, false],
+      [variadicAsyncIsOdd, numbersMap, true],
+      [variadicAsyncIsOdd, evenNumbersMap, false],
+      [FirstAsyncIsOdd(), numbersMap, true],
+      [FirstAsyncIsOdd(), evenNumbersMap, false],
+      [FirstAsyncIsOdd(), lastNumberOddMap, true],
+      [async(isOdd), numbersMap, true],
+      [async(isOdd), evenNumbersMap, false],
+
       [isOdd, numbersGenerator(), true],
       [isOdd, evenNumbersGenerator(), false],
       [async(isOdd), numbersGenerator(), true],
@@ -4409,11 +4373,10 @@ flatMap(
       assert.strictEqual(some(() => true)(1), true)
     })
     it('null', async () => {
-      assert.strictEqual(some(() => true)(null), true)
+      assert.throws(() => some(null, () => true), new TypeError('collection'))
     })
     it('undefined', async () => {
-      assert.strictEqual(some(() => true)(undefined), true)
-      assert.strictEqual(some(() => true)(), true)
+      assert.throws(() => some(undefined, () => true), new TypeError('collection'))
     })
   })
 
@@ -4460,6 +4423,8 @@ flatMap(
 
     const numbersArray = [1, 2, 3, 4, 5]
     const evenNumbersArray = [2, 4, 6, 8, 10]
+    const numbersMap = new Map([["a", 1], ["b", 2], ["c", 3], ["d", 4], ["e", 5]])
+    const evenNumbersMap = new Map([["a", 2], ["b", 4], ["c", 6], ["d", 8], ["e", 10]])
     const numbersGenerator = function* () {
       yield 1; yield 2; yield 3; yield 4; yield 5
     }
@@ -4476,18 +4441,36 @@ flatMap(
     const isEven = number => number % 2 == 0
     const variadicAsyncIsOdd = number => number % 2 == 1 ? Promise.resolve(true) : false
     const variadicAsyncIsEven = number => number % 2 == 0 ? Promise.resolve(true) : false
+    function FirstAsyncIsEven() {
+      let first = true
+      return function firstAsyncIsEven(number) {
+        if (first) {
+          first = false
+          return Promise.resolve(isEven(number))
+        }
+        return isEven(number)
+      }
+    }
 
     const cases = [
       [isEven, numbersArray, false],
       [async(isEven), numbersArray, false],
       [isEven, evenNumbersArray, true],
-      [isEven, new MockFoldable(numbersArray), false],
-      [isEven, new MockFoldable(evenNumbersArray), true],
-      [async(isEven), new MockFoldable(numbersArray), false],
-      [async(isEven), new MockFoldable(evenNumbersArray), true],
       [async(isEven), evenNumbersArray, true],
       [variadicAsyncIsEven, numbersArray, false],
       [variadicAsyncIsEven, evenNumbersArray, true],
+      [FirstAsyncIsEven(), numbersArray, false],
+      [FirstAsyncIsEven(), evenNumbersArray, true],
+
+      [isEven, numbersMap, false],
+      [async(isEven), numbersMap, false],
+      [isEven, evenNumbersMap, true],
+      [async(isEven), evenNumbersMap, true],
+      [variadicAsyncIsEven, numbersMap, false],
+      [variadicAsyncIsEven, evenNumbersMap, true],
+      [FirstAsyncIsEven(), numbersMap, false],
+      [FirstAsyncIsEven(), evenNumbersMap, true],
+
       [isEven, numbersGenerator(), false],
       [isEven, evenNumbersGenerator(), true],
       [async(isEven), numbersGenerator(), false],
@@ -4498,12 +4481,16 @@ flatMap(
       [async(isEven), asyncEvenNumbersGenerator(), true],
       [variadicAsyncIsEven, asyncNumbersGenerator(), false],
       [variadicAsyncIsEven, asyncEvenNumbersGenerator(), true],
+      [FirstAsyncIsEven(), asyncNumbersGenerator(), false],
+      [FirstAsyncIsEven(), asyncEvenNumbersGenerator(), true],
       [isEven, asyncNumbersGenerator(), false],
       [isEven, asyncEvenNumbersGenerator(), true],
       [async(isEven), asyncNumbersGenerator(), false],
       [async(isEven), asyncEvenNumbersGenerator(), true],
       [variadicAsyncIsEven, asyncNumbersGenerator(), false],
       [variadicAsyncIsEven, asyncEvenNumbersGenerator(), true],
+      [FirstAsyncIsEven(), asyncNumbersGenerator(), false],
+      [FirstAsyncIsEven(), asyncEvenNumbersGenerator(), true],
     ]
 
     cases.forEach(([func, value, result, asserter = assert.strictEqual]) => {
@@ -4543,11 +4530,10 @@ flatMap(
       assert.strictEqual(every(() => true)(1), true)
     })
     it('null', async () => {
-      assert.strictEqual(every(() => true)(null), true)
+      assert.throws(() => every(null, () => true), new TypeError('collection'))
     })
     it('undefined', async () => {
-      assert.strictEqual(every(() => true)(undefined), true)
-      assert.strictEqual(every(() => true)(), true)
+      assert.throws(() => every(undefined, () => true), new TypeError('collection'))
     })
   })
 
