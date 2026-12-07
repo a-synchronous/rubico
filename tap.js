@@ -51,7 +51,7 @@ const _tap = function (args, f) {
  *  * [pipe](/docs/pipe)
  *  * [compose](/docs/compose)
  *  * [tap.if](/docs/tap.if)
- *  * [switchCase](/docs/switchCase)
+ *  * [ternary](/docs/ternary)
  *  * [tryCatch](/docs/tryCatch)
  */
 const tap = function (...args) {
@@ -133,7 +133,7 @@ const _tapIf = function (predicate, f, args) {
  *  * [pipe](/docs/pipe)
  *  * [compose](/docs/compose)
  *  * [tap](/docs/tap)
- *  * [switchCase](/docs/switchCase)
+ *  * [ternary](/docs/ternary)
  *  * [tryCatch](/docs/tryCatch)
  */
 

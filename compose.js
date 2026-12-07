@@ -58,7 +58,7 @@ const funcConcat = require('./_internal/funcConcat')
  * See also:
  *  * [pipe](/docs/pipe)
  *  * [tap](/docs/tap)
- *  * [switchCase](/docs/switchCase)
+ *  * [ternary](/docs/ternary)
  *  * [tryCatch](/docs/tryCatch)
  */
 const compose = function (...args) {

@@ -8,7 +8,7 @@ function assertGlobal() {
   all
   assign
   tryCatch
-  switchCase
+  ternary
   map
   filter
   reduce
@@ -43,7 +43,7 @@ function assertGlobalNoTransducer() {
   all
   assign
   tryCatch
-  switchCase
+  ternary
   map
   filter
   reduce
@@ -77,7 +77,7 @@ function deleteGlobal() {
   delete globalThis.all
   delete globalThis.assign
   delete globalThis.tryCatch
-  delete globalThis.switchCase
+  delete globalThis.ternary
   delete globalThis.map
   delete globalThis.filter
   delete globalThis.reduce
@@ -112,7 +112,7 @@ function assertRubico(rubico) {
   assert(rubico.all)
   assert(rubico.assign)
   assert(rubico.tryCatch)
-  assert(rubico.switchCase)
+  assert(rubico.ternary)
   assert(rubico.map)
   assert(rubico.filter)
   assert(rubico.reduce)

@@ -13,7 +13,7 @@ const sha256 = require('./_internal/sha256')
 
 const {
   pipe, compose, tap,
-  tryCatch, switchCase,
+  tryCatch, ternary,
   all, assign, get, set, pick, omit,
   map, filter, flatMap, forEach, reduce, transform,
   some, every, and, or, not,
@@ -941,10 +941,10 @@ describe('rubico', () => {
     })
   })
 
-  describe('switchCase', () => {
+  describe('ternary', () => {
     it('coverage', async () => {
       ase(
-        switchCase(1, [
+        ternary(1, [
           x => x === 1, () => 'hi',
           x => x === 2, () => 'ho',
           () => 'hey',
@@ -953,7 +953,7 @@ describe('rubico', () => {
       )
 
       ase(
-        await switchCase(Promise.resolve(1), [
+        await ternary(Promise.resolve(1), [
           x => x === 1, () => 'hi',
           x => x === 2, () => 'ho',
           () => 'hey',
@@ -962,27 +962,27 @@ describe('rubico', () => {
       )
     })
     it('nonfunction arguments', async () => {
-      const result1 = switchCase(true, 1, 0)
+      const result1 = ternary(true, 1, 0)
       assert.strictEqual(result1, 1)
-      const result2 = switchCase(false, 1, 0)
+      const result2 = ternary(false, 1, 0)
       assert.strictEqual(result2, 0)
     })
     it('function arguments composable interface', async () => {
-      const lazy1 = switchCase(n => n > 1, () => "gt 1", () => "not gt 1")
+      const lazy1 = ternary(n => n > 1, () => "gt 1", () => "not gt 1")
       const result1 = lazy1(0)
       assert.strictEqual(result1, "not gt 1")
       const result2 = lazy1(2)
       assert.strictEqual(result2, "gt 1")
     })
     it('immediate interface', async () => {
-      const result1 = switchCase(
+      const result1 = ternary(
         1,
         n => n % 2 == 0,
         'even',
         'odd'
       )
       assert.strictEqual(result1, 'odd')
-      const promise = switchCase(
+      const promise = ternary(
         Promise.resolve(2),
         n => n % 2 == 0,
         () => 'even',
@@ -993,37 +993,37 @@ describe('rubico', () => {
       assert.strictEqual(result2, 'even')
     })
     it('switches on values (including Promises), evaluating immediately', async () => {
-      ase(switchCase([true, 'hey', 'ho']), 'hey')
-      ase(await switchCase([
+      ase(ternary([true, 'hey', 'ho']), 'hey')
+      ase(await ternary([
         Promise.resolve(true),
         Promise.resolve('hey'),
         'ho',
       ]), 'hey')
-      ase(await switchCase([
+      ase(await ternary([
         true,
         Promise.resolve('hey'),
         'ho',
       ]), 'hey')
-      ase(await switchCase([
+      ase(await ternary([
         false,
         Promise.resolve('hey'),
         'ho',
       ]), 'ho')
-      ase(await switchCase([
+      ase(await ternary([
         false,
         Promise.resolve('hey'),
         Promise.resolve('ho'),
       ]), 'ho')
-      ase(switchCase([false, 'hey', false, 'ho', 'default']), 'default')
-      ase(switchCase([false, 'hey', false, 'hey', true, 'ho']), 'ho')
-      ase(switchCase([false, 'hey', false, 'hey', false, 'ho']), undefined)
+      ase(ternary([false, 'hey', false, 'ho', 'default']), 'default')
+      ase(ternary([false, 'hey', false, 'hey', true, 'ho']), 'ho')
+      ase(ternary([false, 'hey', false, 'hey', false, 'ho']), undefined)
     })
     it('defaults with undefined for an even number of cases', async () => {
-      ase(switchCase([false, 'hey', false, 'hey', false, 'hey']), undefined)
+      ase(ternary([false, 'hey', false, 'hey', false, 'hey']), undefined)
     })
     it('switches on provided sync functions', async () => {
       ase(
-        switchCase([
+        ternary([
           x => x === 1, () => 'hi',
           x => x === 2, () => 'ho',
           () => 'hey',
@@ -1031,7 +1031,7 @@ describe('rubico', () => {
         'hi',
       )
       ase(
-        switchCase([
+        ternary([
           x => x === 1, () => 'hi',
           x => x === 2, () => 'ho',
           () => 'hey',
@@ -1039,7 +1039,7 @@ describe('rubico', () => {
         'ho',
       )
       ase(
-        switchCase([
+        ternary([
           x => x === 1, () => 'hi',
           x => x === 2, () => 'ho',
           () => 'hey',
@@ -1047,7 +1047,7 @@ describe('rubico', () => {
         'hey',
       )
       ase(
-        switchCase([
+        ternary([
           x => x === 1, async () => 'hi',
           x => x === 2, async () => 'ho',
           () => 'hey',
@@ -1057,21 +1057,21 @@ describe('rubico', () => {
     })
     it('switches on provided async functions or values', async () => {
       aok(
-        switchCase([
+        ternary([
           async x => x === 1, async () => 'hi',
           async x => x === 2, async () => 'ho',
           async () => 'hey',
         ])(1) instanceof Promise,
       )
       aok(
-        switchCase([
+        ternary([
           async x => x === 1, () => 'hi',
           x => x === 2, () => 'ho',
           () => 'hey',
         ])(1) instanceof Promise,
       )
       ase(
-        await switchCase([
+        await ternary([
           async x => x === 1, async () => 'hi',
           async x => x === 2, async () => 'ho',
           async () => 'hey',
@@ -1079,7 +1079,7 @@ describe('rubico', () => {
         'hi',
       )
       ase(
-        await switchCase([
+        await ternary([
           async x => x === 1, 'hi',
           async x => x === 2, async () => 'ho',
           async () => 'hey',
@@ -1087,7 +1087,7 @@ describe('rubico', () => {
         'hi',
       )
       ase(
-        await switchCase([
+        await ternary([
           async x => x === 1, async () => 'hi',
           async x => x === 2, async () => 'ho',
           async () => 'hey',
@@ -1095,7 +1095,7 @@ describe('rubico', () => {
         'ho',
       )
       ase(
-        await switchCase([
+        await ternary([
           async x => x === 1, async () => 'hi',
           async x => x === 2, async () => 'ho',
           async () => 'hey',
@@ -1104,15 +1104,15 @@ describe('rubico', () => {
       )
     })
     it('undefined for empty array', async () => {
-      ase(switchCase([]), undefined)
+      ase(ternary([]), undefined)
     })
     it('acts as identity for a single case', async () => {
-      assert.strictEqual(switchCase([() => false])(), false)
+      assert.strictEqual(ternary([() => false])(), false)
     })
     it('even number of array elements default returns undefined', async () => {
-      assert.strictEqual(switchCase([() => true, () => 'hey'])(), 'hey')
-      assert.strictEqual(switchCase([() => false, () => 'hey'])(), undefined)
-      assert.strictEqual(switchCase([
+      assert.strictEqual(ternary([() => true, () => 'hey'])(), 'hey')
+      assert.strictEqual(ternary([() => false, () => 'hey'])(), undefined)
+      assert.strictEqual(ternary([
         () => false, 'hey',
         false, 'hey',
         false, 'hey',

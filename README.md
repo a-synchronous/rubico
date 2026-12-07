@@ -123,7 +123,7 @@ const {
   pipe, compose, tap,
 
   // conditional operators
-  switchCase,
+  ternary,
 
   // error handling
   tryCatch,

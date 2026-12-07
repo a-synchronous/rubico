@@ -100,7 +100,7 @@ const _tryCatch = function (tryer, catcher, args) {
  *
  * See also:
  *  * [pipe](/docs/pipe)
- *  * [switchCase](/docs/switchCase)
+ *  * [ternary](/docs/ternary)
  *  * [all](/docs/all)
  */
 

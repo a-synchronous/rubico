@@ -4,7 +4,7 @@ const tap = require('./tap')
 const all = require('./all')
 const assign = require('./assign')
 const tryCatch = require('./tryCatch')
-const switchCase = require('./switchCase')
+const ternary = require('./ternary')
 const map = require('./map')
 const filter = require('./filter')
 const reduce = require('./reduce')
@@ -45,7 +45,7 @@ const rubico = {
 
   tap, forEach,
 
-  switchCase,
+  ternary,
 
   tryCatch,
 

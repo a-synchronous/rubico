@@ -28,7 +28,7 @@ const equals = require('./_internal/equals')
  *
  * const log = x => thunkify(console.log, x)
  *
- * switchCase(
+ * ternary(
  *   myVar,
  *   eq("a"), log("first"),
  *   eq("b"), log("second"),

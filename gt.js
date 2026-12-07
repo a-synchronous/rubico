@@ -27,7 +27,7 @@ const greaterThan = require('./_internal/greaterThan')
  *
  * const comparator = gt(get("value"), get("value"))
  *
- * array.sort(switchCase(comparator, 1, -1))
+ * array.sort(ternary(comparator, 1, -1))
  *
  * console.log(array)
  * ```

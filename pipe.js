@@ -70,7 +70,7 @@ const __ = require('./_internal/placeholder')
  * See also:
  *  * [compose](/docs/compose)
  *  * [tap](/docs/tap)
- *  * [switchCase](/docs/switchCase)
+ *  * [ternary](/docs/ternary)
  *  * [tryCatch](/docs/tryCatch)
  *
  * @execution series
