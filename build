@@ -66,7 +66,7 @@ const pathToCodeBundle = pipe([
             pipe([
               (match, p1, offset, source, groups) => groups.path,
               path => `${path}.js`,
-              partial.arity(2, pathResolve, pathDirname(requiredPath), __),
+              partial.n(2, pathResolve, pathDirname(requiredPath), __),
               ternary([
                 requiredPath => alreadyRequiredPaths.has(requiredPath),
                 always(''),
@@ -509,7 +509,7 @@ ${baseCodeBundle}return ${name}
       Transducer.forEach(pipe([
         get('distPath'),
         replace(process.env.HOME, '~'),
-        partial.arity(2, console.log, 'writing', __),
+        partial.n(2, console.log, 'writing', __),
       ])),
     ]),
     {

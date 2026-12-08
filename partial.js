@@ -49,7 +49,7 @@ const partialArity = require('./_internal/partialArity')
  *  * [eq](/docs/eq)
  *  * [thunkify](/docs/thunkify)
  *  * [always](/docs/always)
- *  * [partial.arity](/docs/partial.arity)
+ *  * [partial.n](/docs/partial.n)
  *  * [partial.call](/docs/partial.call)
  *  * [__](/docs/__)
  *  * [Transducer.map](/docs/Transducer.map)
@@ -63,16 +63,16 @@ const partial = (func, ...args) => {
 }
 
 /**
- * @name partial.arity
+ * @name partial.n
  *
  * @synopsis
  * ```coffeescript [specscript]
  * __ Symbol(placeholder)
  * argumentsWithPlaceholder Array<__|any>
  *
- * partial.arity(n number, func function, ...arguments) -> result any
- * partial.arity(n number, func function, ...argumentsWithPlaceholder) -> result any
- * partial.arity(n number, func function, ...argumentsWithPlaceholder) -> curriedFunction function
+ * partial.n(n number, func function, ...arguments) -> result any
+ * partial.n(n number, func function, ...argumentsWithPlaceholder) -> result any
+ * partial.n(n number, func function, ...argumentsWithPlaceholder) -> curriedFunction function
  * ```
  *
  * @description
@@ -81,7 +81,7 @@ const partial = (func, ...args) => {
  * ```javascript [playground]
  * const add = (a, b, c = 0) => a + b + c
  *
- * console.log(partial.arity(2, add, 1, 2))
+ * console.log(partial.n(2, add, 1, 2))
  * ```
  *
  * Any promises in `arguments` or `argumentsWithPlaceholder` are resolved for their values before further execution.
@@ -89,7 +89,7 @@ const partial = (func, ...args) => {
  * ```javascript [playground]
  * const add = (a, b, c = 0) => a + b + c
  *
- * console.log(await partial.arity(2, add, Promise.resolve(1), 2))
+ * console.log(await partial.n(2, add, Promise.resolve(1), 2))
  * ```
  *
  * See also:
@@ -102,7 +102,7 @@ const partial = (func, ...args) => {
  *  * [Transducer.map](/docs/Transducer.map)
  *
  */
-partial.arity = function partialArity_(arity, func, ...args) {
+partial.n = function partialArity_(arity, func, ...args) {
   if (areAnyValuesPromises(args)) {
     return promiseAll(args).then(partial4(partialArity, arity, func, this, __))
   }
@@ -172,7 +172,7 @@ partial.arity = function partialArity_(arity, func, ...args) {
  *  * [thunkify](/docs/thunkify)
  *  * [always](/docs/always)
  *  * [partial](/docs/partial)
- *  * [partial.arity](/docs/partial.arity)
+ *  * [partial.n](/docs/partial.n)
  *  * [__](/docs/__)
  *  * [Transducer.map](/docs/Transducer.map)
  *
