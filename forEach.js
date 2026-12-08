@@ -34,10 +34,6 @@ const _forEach = function (collection, callback) {
   if (typeof collection[symbolAsyncIterator] == 'function') {
     return asyncIteratorForEach(collection[symbolAsyncIterator](), callback)
   }
-  if (typeof collection.forEach == 'function') {
-    collection.forEach(callback)
-    return collection
-  }
   if (collection.constructor == Object) {
     return objectForEach(collection, callback)
   }
@@ -49,7 +45,7 @@ const _forEach = function (collection, callback) {
  *
  * @synopsis
  * ```coffeescript [specscript]
- * type Iterable = Array|Set|Map|Generator|AsyncGenerator|{ forEach: function }|Object
+ * type Iterable = Array|Set|Map|Generator|AsyncGenerator|Object
  *
  * type Callback = (
  *   item any,
