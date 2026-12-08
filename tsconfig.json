@@ -2,6 +2,7 @@
  "include": [
   "./*.js",
   "./x/*.js",
+  "./array/*.js",
  ],
  "exclude": [
   "dist-test.js",
