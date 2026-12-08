@@ -2,7 +2,7 @@ const always = require('./always')
 const isPromise = require('./isPromise')
 const promiseAll = require('./promiseAll')
 const __ = require('./placeholder')
-const curry3 = require('./curry3')
+const partial3 = require('./partial3')
 const objectSet = require('./objectSet')
 
 /**
@@ -22,7 +22,7 @@ const functionObjectAll = function (funcs, args) {
     const f = funcs[key]
     const resultElement = typeof f == 'function' ? f(...args) : f
     if (isPromise(resultElement)) {
-      promises.push(resultElement.then(curry3(objectSet, result, key, __)))
+      promises.push(resultElement.then(partial3(objectSet, result, key, __)))
     } else {
       result[key] = resultElement
     }

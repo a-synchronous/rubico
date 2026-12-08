@@ -1,7 +1,7 @@
 const funcConcat = require('./funcConcat')
 const __ = require('./placeholder')
-const curry3 = require('./curry3')
-const curry4 = require('./curry4')
+const partial3 = require('./partial3')
+const partial4 = require('./partial4')
 const isPromise = require('./isPromise')
 const objectSet = require('./objectSet')
 
@@ -57,8 +57,8 @@ const arrayMapSeries = function (array, mapper) {
     const resultElement = mapper(array[index], index)
     if (isPromise(resultElement)) {
       return resultElement.then(funcConcat(
-        curry3(objectSet, result, index, __),
-        curry4(arrayMapSeriesAsync, array, mapper, __, index)))
+        partial3(objectSet, result, index, __),
+        partial4(arrayMapSeriesAsync, array, mapper, __, index)))
     }
     result[index] = resultElement
   }

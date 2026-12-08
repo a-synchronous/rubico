@@ -19,7 +19,7 @@ const {
   some, every, and, or, not,
   eq, gt, lt, gte, lte,
   thunkify, always,
-  curry, __,
+  partial, __,
 } = rubico
 
 const objectProto = Object.prototype
@@ -5171,40 +5171,40 @@ flatMap(
     })
   })
 
-  describe('curry', () => {
+  describe('partial', () => {
     const add3 = (a, b, c) => a + b + c
-    const curriedAdd3 = curry(add3)
+    const curriedAdd3 = partial(add3)
     it('round robin', async () => {
-      assert.strictEqual(curry(add3, 'a', 'b', 'c'), 'abc')
-      assert.strictEqual(curry(add3)('a', 'b', 'c'), 'abc')
-      assert.strictEqual(curry(add3, 'a')('b', 'c'), 'abc')
-      assert.strictEqual(curry(add3, 'a', 'b')('c'), 'abc')
-      assert.strictEqual(curry(add3)('a', 'b')('c'), 'abc')
-      assert.strictEqual(curry(add3)('a')('b', 'c'), 'abc')
-      assert.strictEqual(curry(add3)('a')('b')('c'), 'abc')
+      assert.strictEqual(partial(add3, 'a', 'b', 'c'), 'abc')
+      assert.strictEqual(partial(add3)('a', 'b', 'c'), 'abc')
+      assert.strictEqual(partial(add3, 'a')('b', 'c'), 'abc')
+      assert.strictEqual(partial(add3, 'a', 'b')('c'), 'abc')
+      assert.strictEqual(partial(add3)('a', 'b')('c'), 'abc')
+      assert.strictEqual(partial(add3)('a')('b', 'c'), 'abc')
+      assert.strictEqual(partial(add3)('a')('b')('c'), 'abc')
     })
 
     it('with placeholder __', async () => {
-      assert.strictEqual(curry(add3, __, 'b', 'c')('a'), 'abc')
-      assert.strictEqual(curry(add3, 'a', __, 'c')('b'), 'abc')
-      assert.strictEqual(curry(add3, 'a', 'b', __)('c'), 'abc')
-      assert.strictEqual(curry(add3, 'a', __, __)('b', 'c'), 'abc')
-      assert.strictEqual(curry(add3, __, 'b', __)('a', 'c'), 'abc')
-      assert.strictEqual(curry(add3, __, __, 'c')('a', 'b'), 'abc')
-      assert.strictEqual(curry(add3, __, __, __)('a', 'b', 'c'), 'abc')
-      assert.strictEqual(curry(add3, __, __, __)(__, __, __)('a', 'b', 'c'), 'abc')
-      assert.strictEqual(curry(add3, __, __, __)(__, 'b', 'c')('a'), 'abc')
-      assert.strictEqual(curry(add3, __, __, __)('a', __, 'c')('b'), 'abc')
-      assert.strictEqual(curry(add3, __, __, __)('a', 'b', __)('c'), 'abc')
-      assert.strictEqual(curry(add3)(__, __)(__)('a', 'b', __)('c'), 'abc')
-      assert.strictEqual(curry(add3)(__)(__, __)('a')('b')(__)('c'), 'abc')
-      assert.strictEqual(curry(add3)(__)(__)(__)('a', 'b', __)('c'), 'abc')
-      assert.strictEqual(curry(add3)(__)(__)(__)('a')('b')(__)('c'), 'abc')
+      assert.strictEqual(partial(add3, __, 'b', 'c')('a'), 'abc')
+      assert.strictEqual(partial(add3, 'a', __, 'c')('b'), 'abc')
+      assert.strictEqual(partial(add3, 'a', 'b', __)('c'), 'abc')
+      assert.strictEqual(partial(add3, 'a', __, __)('b', 'c'), 'abc')
+      assert.strictEqual(partial(add3, __, 'b', __)('a', 'c'), 'abc')
+      assert.strictEqual(partial(add3, __, __, 'c')('a', 'b'), 'abc')
+      assert.strictEqual(partial(add3, __, __, __)('a', 'b', 'c'), 'abc')
+      assert.strictEqual(partial(add3, __, __, __)(__, __, __)('a', 'b', 'c'), 'abc')
+      assert.strictEqual(partial(add3, __, __, __)(__, 'b', 'c')('a'), 'abc')
+      assert.strictEqual(partial(add3, __, __, __)('a', __, 'c')('b'), 'abc')
+      assert.strictEqual(partial(add3, __, __, __)('a', 'b', __)('c'), 'abc')
+      assert.strictEqual(partial(add3)(__, __)(__)('a', 'b', __)('c'), 'abc')
+      assert.strictEqual(partial(add3)(__)(__, __)('a')('b')(__)('c'), 'abc')
+      assert.strictEqual(partial(add3)(__)(__)(__)('a', 'b', __)('c'), 'abc')
+      assert.strictEqual(partial(add3)(__)(__)(__)('a')('b')(__)('c'), 'abc')
     })
 
     it('promises 1', async () => {
       const add = (a, b, c) => a + b + c
-      let curriedPromise = curry(add, __, __, Promise.resolve('c'))
+      let curriedPromise = partial(add, __, __, Promise.resolve('c'))
       assert.equal(typeof curriedPromise.then, 'function')
       let curried = await curriedPromise
       curriedPromise = curried(__, Promise.resolve('b'))
@@ -5219,7 +5219,7 @@ flatMap(
 
     it('promises 2', async () => {
       const add = (a, b, c) => a + b + c
-      const curriedPromise = curry(add)(__)(Promise.resolve('a'), Promise.resolve('b'), __)
+      const curriedPromise = partial(add)(__)(Promise.resolve('a'), Promise.resolve('b'), __)
       assert.equal(typeof curriedPromise.then, 'function')
       const curried = await curriedPromise
 
@@ -5230,54 +5230,54 @@ flatMap(
 
     it('promises 3', async () => {
       const add = (a, b, c) => a + b + c
-      const promise = curry(add)(__)(Promise.resolve('a'), Promise.resolve('b'), Promise.resolve('c'))
+      const promise = partial(add)(__)(Promise.resolve('a'), Promise.resolve('b'), Promise.resolve('c'))
       assert.equal(typeof promise.then, 'function')
       assert.equal(await promise, 'abc')
     })
 
     it('promises 3', async () => {
       const add = (a, b, c) => a + b + c
-      const promise = curry(add)(__, Promise.resolve('b')).then(curried => curried(Promise.resolve('a'), Promise.resolve('c')))
+      const promise = partial(add)(__, Promise.resolve('b')).then(curried => curried(Promise.resolve('a'), Promise.resolve('c')))
       assert.equal(typeof promise.then, 'function')
       assert.equal(await promise, 'abc')
     })
   })
 
-  describe('curry.arity', () => {
+  describe('partial.arity', () => {
     const add3 = (a, b, c) => a + b + c
-    const curriedAdd3 = curry.arity(3, add3)
+    const curriedAdd3 = partial.arity(3, add3)
     it('round robin', async () => {
-      assert.strictEqual(curry.arity(3, add3, 'a', 'b', 'c'), 'abc')
-      assert.strictEqual(curry.arity(3, add3)('a', 'b', 'c'), 'abc')
-      assert.strictEqual(curry.arity(3, add3, 'a')('b', 'c'), 'abc')
-      assert.strictEqual(curry.arity(3, add3, 'a', 'b')('c'), 'abc')
-      assert.strictEqual(curry.arity(3, add3)('a', 'b')('c'), 'abc')
-      assert.strictEqual(curry.arity(3, add3)('a')('b', 'c'), 'abc')
-      assert.strictEqual(curry.arity(3, add3)('a')('b')('c'), 'abc')
+      assert.strictEqual(partial.arity(3, add3, 'a', 'b', 'c'), 'abc')
+      assert.strictEqual(partial.arity(3, add3)('a', 'b', 'c'), 'abc')
+      assert.strictEqual(partial.arity(3, add3, 'a')('b', 'c'), 'abc')
+      assert.strictEqual(partial.arity(3, add3, 'a', 'b')('c'), 'abc')
+      assert.strictEqual(partial.arity(3, add3)('a', 'b')('c'), 'abc')
+      assert.strictEqual(partial.arity(3, add3)('a')('b', 'c'), 'abc')
+      assert.strictEqual(partial.arity(3, add3)('a')('b')('c'), 'abc')
     })
 
     it('with placeholder __', async () => {
-      assert.strictEqual(curry.arity(3, add3, __, 'b', 'c')('a'), 'abc')
-      assert.strictEqual(curry.arity(3, add3, 'a', __, 'c')('b'), 'abc')
-      assert.strictEqual(curry.arity(3, add3, 'a', 'b', __)('c'), 'abc')
-      assert.strictEqual(curry.arity(3, add3, 'a', __, __)('b', 'c'), 'abc')
-      assert.strictEqual(curry.arity(3, add3, __, 'b', __)('a', 'c'), 'abc')
-      assert.strictEqual(curry.arity(3, add3, __, __, 'c')('a', 'b'), 'abc')
-      assert.strictEqual(curry.arity(3, add3, __, __, __)('a', 'b', 'c'), 'abc')
-      assert.strictEqual(curry.arity(3, add3, __, __, __)(__, __, __)('a', 'b', 'c'), 'abc')
-      assert.strictEqual(curry.arity(3, add3, __, __, __)(__, 'b', 'c')('a'), 'abc')
-      assert.strictEqual(curry.arity(3, add3, __, __, __)('a', __, 'c')('b'), 'abc')
-      assert.strictEqual(curry.arity(3, add3, __, __, __)('a', 'b', __)('c'), 'abc')
-      assert.strictEqual(curry.arity(3, add3)(__, __)(__)('a', 'b', __)('c'), 'abc')
-      assert.strictEqual(curry.arity(3, add3)(__)(__, __)('a')('b')(__)('c'), 'abc')
-      assert.strictEqual(curry.arity(3, add3)(__)(__)(__)('a', 'b', __)('c'), 'abc')
-      assert.strictEqual(curry.arity(3, add3)(__)(__)(__)('a', 'b', __)('c'), 'abc')
-      assert.strictEqual(curry.arity(3, add3)(__)(__)(__)('a')('b')(__)('c'), 'abc')
+      assert.strictEqual(partial.arity(3, add3, __, 'b', 'c')('a'), 'abc')
+      assert.strictEqual(partial.arity(3, add3, 'a', __, 'c')('b'), 'abc')
+      assert.strictEqual(partial.arity(3, add3, 'a', 'b', __)('c'), 'abc')
+      assert.strictEqual(partial.arity(3, add3, 'a', __, __)('b', 'c'), 'abc')
+      assert.strictEqual(partial.arity(3, add3, __, 'b', __)('a', 'c'), 'abc')
+      assert.strictEqual(partial.arity(3, add3, __, __, 'c')('a', 'b'), 'abc')
+      assert.strictEqual(partial.arity(3, add3, __, __, __)('a', 'b', 'c'), 'abc')
+      assert.strictEqual(partial.arity(3, add3, __, __, __)(__, __, __)('a', 'b', 'c'), 'abc')
+      assert.strictEqual(partial.arity(3, add3, __, __, __)(__, 'b', 'c')('a'), 'abc')
+      assert.strictEqual(partial.arity(3, add3, __, __, __)('a', __, 'c')('b'), 'abc')
+      assert.strictEqual(partial.arity(3, add3, __, __, __)('a', 'b', __)('c'), 'abc')
+      assert.strictEqual(partial.arity(3, add3)(__, __)(__)('a', 'b', __)('c'), 'abc')
+      assert.strictEqual(partial.arity(3, add3)(__)(__, __)('a')('b')(__)('c'), 'abc')
+      assert.strictEqual(partial.arity(3, add3)(__)(__)(__)('a', 'b', __)('c'), 'abc')
+      assert.strictEqual(partial.arity(3, add3)(__)(__)(__)('a', 'b', __)('c'), 'abc')
+      assert.strictEqual(partial.arity(3, add3)(__)(__)(__)('a')('b')(__)('c'), 'abc')
     })
 
     it('promises', async () => {
       const add = (a, b, c) => a + b + c
-      let curriedPromise = curry.arity(3, add, __, __, Promise.resolve('c'))
+      let curriedPromise = partial.arity(3, add, __, __, Promise.resolve('c'))
       assert.equal(typeof curriedPromise.then, 'function')
       let curried = await curriedPromise
       curriedPromise = curried(__, Promise.resolve('b'))
@@ -5291,7 +5291,7 @@ flatMap(
     })
   })
 
-  describe('curry.call', () => {
+  describe('partial.call', () => {
      class Point {
        constructor(x, y) {
          this.x = x
@@ -5314,13 +5314,13 @@ flatMap(
     const box = { x: 5, y: 10 }
 
     it('Curries with a specified context', async () => {
-      assert.equal(curry.call(point.toString, point), '(3, 4)')
-      assert.equal(curry.call(point.toString, box), '(5, 10)')
-      assert.equal(curry.call(point.distanceTo, point0, point), 5)
+      assert.equal(partial.call(point.toString, point), '(3, 4)')
+      assert.equal(partial.call(point.toString, box), '(5, 10)')
+      assert.equal(partial.call(point.distanceTo, point0, point), 5)
     })
 
     it('promises', async () => {
-      promise = curry.call(point.distanceTo, point0, Promise.resolve(point))
+      promise = partial.call(point.distanceTo, point0, Promise.resolve(point))
       assert.equal(typeof promise.then, 'function')
       assert.equal(await promise, 5)
     })

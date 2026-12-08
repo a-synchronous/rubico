@@ -2,7 +2,7 @@ const isArray = require('../_internal/isArray')
 const isPromise = require('../_internal/isPromise')
 const promiseAll = require('../_internal/promiseAll')
 const __ = require('../_internal/placeholder')
-const curry3 = require('../_internal/curry3')
+const partial3 = require('../_internal/partial3')
 const thunkify2 = require('../_internal/thunkify2')
 const thunkify4 = require('../_internal/thunkify4')
 const funcConcatSync = require('../_internal/funcConcatSync')
@@ -38,7 +38,7 @@ const arrayIncludesWith = function (array, value, comparator) {
     }
   }
   return promises.length == 0 ? false
-    : promiseAll(promises).then(curry3(callPropUnary, __, 'some', Boolean))
+    : promiseAll(promises).then(partial3(callPropUnary, __, 'some', Boolean))
 }
 
 /**
@@ -90,7 +90,7 @@ const arrayUniqWith = function (array, comparator) {
       elementAlreadyExists = arrayIncludesWith(result, element, comparator)
     if (isPromise(elementAlreadyExists)) {
       return elementAlreadyExists.then(funcConcatSync(
-        curry3(thunkConditional, __, noop, thunkify2(arrayPush, result, element)),
+        partial3(thunkConditional, __, noop, thunkify2(arrayPush, result, element)),
         thunkify4(arrayUniqWithAsync, array, comparator, result, index)))
     } else if (!elementAlreadyExists) {
       result.push(element)

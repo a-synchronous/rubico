@@ -1,4 +1,4 @@
-const curry3 = require('./curry3')
+const partial3 = require('./partial3')
 const __ = require('./placeholder')
 const isPromise = require('./isPromise')
 const genericReduce = require('./genericReduce')
@@ -26,7 +26,7 @@ const reducerFlatMap = (
 ) => function flatMappingReducer(result, value) {
   const monad = flatMapper(value)
   return isPromise(monad)
-    ? monad.then(curry3(genericReduce, __, reducer, result))
+    ? monad.then(partial3(genericReduce, __, reducer, result))
     : genericReduce(monad, reducer, result)
 }
 

@@ -1,4 +1,4 @@
-const curry4 = require('./curry4')
+const partial4 = require('./partial4')
 const __ = require('./placeholder')
 const isPromise = require('./isPromise')
 const promiseAll = require('./promiseAll')
@@ -30,7 +30,7 @@ const arrayFilter = function (array, predicate) {
     if (isPromise(shouldIncludeElement)) {
       return promiseAll(
         arrayExtendMap([shouldIncludeElement], array, predicate, index)
-      ).then(curry4(arrayFilterByConditions, array, result, index - 1, __))
+      ).then(partial4(arrayFilterByConditions, array, result, index - 1, __))
     }
     if (shouldIncludeElement) {
       result[++resultIndex] = element

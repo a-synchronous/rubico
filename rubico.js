@@ -27,7 +27,7 @@ const pick = require('./pick')
 const omit = require('./omit')
 const thunkify = require('./thunkify')
 const always = require('./always')
-const curry = require('./curry')
+const partial = require('./partial')
 const __ = require('./__')
 
 /**
@@ -57,7 +57,7 @@ const rubico = {
 
   eq, gt, lt, gte, lte,
 
-  thunkify, always, curry, __,
+  thunkify, always, partial, __,
 }
 
 module.exports = rubico

@@ -34,14 +34,14 @@ const forEachReduceConcurrent = function (collection, reducer, result) {
   const promises = [],
     getResult = () => result
   collection.forEach(funcConcatSync(
-    curry2(reducer, result, __),
-    curry3(arrayPushIf, isPromise, promises, __)))
+    partial2(reducer, result, __),
+    partial3(arrayPushIf, isPromise, promises, __)))
 
   /*
   collection.forEach([
     tap(item => console.log('heyo', reducer, result, item)),
-    curry2(reducer, result, __),
-    curry3(arrayPushIf, isPromise, promises, __),
+    partial2(reducer, result, __),
+    partial3(arrayPushIf, isPromise, promises, __),
   ].reduce(funcConcatSync))
   */
 
@@ -64,8 +64,8 @@ const iterableReduceConcurrent = function (iterable, reducer, result) {
   const promises = [],
     getResult = () => result,
     pipeline = funcConcatSync(
-      curry2(reducer, result, __),
-      curry3(arrayPushIf, isPromise, promises, __))
+      partial2(reducer, result, __),
+      partial3(arrayPushIf, isPromise, promises, __))
 
   for (const item of iterable) {
     pipeline(item)
@@ -89,8 +89,8 @@ const asyncIterableReduceConcurrent = async function (asyncIterable, reducer, re
   const promises = [],
     getResult = () => result,
     pipeline = funcConcatSync(
-      curry2(reducer, result, __),
-      curry3(arrayPushIf, isPromise, promises, __))
+      partial2(reducer, result, __),
+      partial3(arrayPushIf, isPromise, promises, __))
 
   for await (const item of asyncIterable) {
     pipeline(item)
@@ -116,8 +116,8 @@ const objectReduceConcurrent = function (object, reducer, result) {
   const promises = [],
     getResult = () => result,
     pipeline = funcConcatSync(
-      curry2(reducer, result, __),
-      curry3(arrayPushIf, isPromise, promises, __))
+      partial2(reducer, result, __),
+      partial3(arrayPushIf, isPromise, promises, __))
 
   for (const key in object) {
     pipeline(object[key])
@@ -152,8 +152,8 @@ const foldableReduceConcurrent = function (foldable, reducer, result) {
     getResult = () => result,
     pipeline = [
       getArg1,
-      curry2(reducer, result, __),
-      curry3(arrayPushIf, isPromise, promises, __),
+      partial2(reducer, result, __),
+      partial3(arrayPushIf, isPromise, promises, __),
     ].reduce(funcConcatSync)
 
   foldable.reduce(tapSync(pipeline), null)
@@ -214,10 +214,10 @@ const genericReduceConcurrent = function (args, reducer, result) {
     return foldableReduceConcurrent(collection, reducer, result)
   }
   if (typeof collection.chain == 'function') {
-    return collection.chain(curry2(reducer, result, __))
+    return collection.chain(partial2(reducer, result, __))
   }
   if (typeof collection.flatMap == 'function') {
-    return collection.flatMap(curry2(reducer, result, __))
+    return collection.flatMap(partial2(reducer, result, __))
   }
   if (collection.constructor == Object) {
     return objectReduceConcurrent(collection, reducer, result)

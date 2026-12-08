@@ -1,6 +1,6 @@
 const isPromise = require('./_internal/isPromise')
 const __ = require('./_internal/placeholder')
-const curry2 = require('./_internal/curry2')
+const partial2 = require('./_internal/partial2')
 const isArray = require('./_internal/isArray')
 const objectValues = require('./_internal/objectValues')
 const arraySome = require('./_internal/arraySome')
@@ -145,10 +145,10 @@ const _some = function (collection, predicate) {
  */
 const some = function (arg0, arg1) {
   if (typeof arg0 == 'function') {
-    return curry2(_some, __, arg0)
+    return partial2(_some, __, arg0)
   }
   return isPromise(arg0)
-    ? arg0.then(curry2(_some, __, arg1))
+    ? arg0.then(partial2(_some, __, arg1))
     : _some(arg0, arg1)
 }
 

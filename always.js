@@ -22,7 +22,7 @@ const always = require('./_internal/always')
  * See also:
  *  * [eq](/docs/eq)
  *  * [thunkify](/docs/thunkify)
- *  * [curry](/docs/curry)
+ *  * [partial](/docs/partial)
  *  * [__](/docs/__)
  *  * [Transducer.map](/docs/Transducer.map)
  *

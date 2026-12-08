@@ -1,6 +1,6 @@
 const __ = require('../_internal/placeholder')
-const curry2 = require('../_internal/curry2')
-const curry3 = require('../_internal/curry3')
+const partial2 = require('../_internal/partial2')
+const partial3 = require('../_internal/partial3')
 const thunkify2 = require('../_internal/thunkify2')
 const thunkify5 = require('../_internal/thunkify5')
 const thunkConditional = require('../_internal/thunkConditional')
@@ -33,7 +33,7 @@ const differenceWithArrayAsync = async function (
   const allValuesLength = allValues.length
   while (++index < allValuesLength) {
     const element = allValues[index]
-    let doesElementExistByComparator = arraySome(array, curry2(comparator, element, __))
+    let doesElementExistByComparator = arraySome(array, partial2(comparator, element, __))
     if (isPromise(doesElementExistByComparator)) {
       doesElementExistByComparator = await doesElementExistByComparator
     }
@@ -62,10 +62,10 @@ const differenceWithArray = function (comparator, allValues, array) {
   let index = -1
   while (++index < allValuesLength) {
     const element = allValues[index],
-      doesElementExistByComparator = arraySome(array, curry2(comparator, element, __))
+      doesElementExistByComparator = arraySome(array, partial2(comparator, element, __))
     if (isPromise(doesElementExistByComparator)) {
       return doesElementExistByComparator.then(funcConcatSync(
-        curry3(thunkConditional, __, noop, thunkify2(arrayPush, result, element)),
+        partial3(thunkConditional, __, noop, thunkify2(arrayPush, result, element)),
         thunkify5(differenceWithArrayAsync, comparator, allValues, array, result, index)))
     } else if (!doesElementExistByComparator) {
       result.push(element)

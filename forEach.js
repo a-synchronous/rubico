@@ -1,6 +1,6 @@
 const isPromise = require('./_internal/isPromise')
 const __ = require('./_internal/placeholder')
-const curry2 = require('./_internal/curry2')
+const partial2 = require('./_internal/partial2')
 const isArray = require('./_internal/isArray')
 const isGeneratorFunction = require('./_internal/isGeneratorFunction')
 const isAsyncGeneratorFunction = require('./_internal/isAsyncGeneratorFunction')
@@ -147,10 +147,10 @@ const _forEach = function (collection, callback) {
  */
 const forEach = function (arg0, arg1) {
   if (typeof arg0 == 'function') {
-    return curry2(_forEach, __, arg0)
+    return partial2(_forEach, __, arg0)
   }
   return isPromise(arg0)
-    ? arg0.then(curry2(_forEach, __, arg1))
+    ? arg0.then(partial2(_forEach, __, arg1))
     : _forEach(arg0, arg1)
 }
 
@@ -227,10 +227,10 @@ const _forEachSeries = function (collection, callback) {
  */
 forEach.series = function forEachSeries(arg0, arg1) {
   if (typeof arg0 == 'function') {
-    return curry2(_forEachSeries, __, arg0)
+    return partial2(_forEachSeries, __, arg0)
   }
   return isPromise(arg0)
-    ? arg0.then(curry2(_forEachSeries, __, arg1))
+    ? arg0.then(partial2(_forEachSeries, __, arg1))
     : _forEachSeries(arg0, arg1)
 }
 

@@ -1,7 +1,7 @@
 const __ = require('./placeholder')
 const arrayPush = require('./arrayPush')
 const always = require('./always')
-const curry2 = require('./curry2')
+const partial2 = require('./partial2')
 const getArg1 = require('./getArg1')
 const identity = require('./identity')
 const isArray = require('./isArray')
@@ -47,27 +47,27 @@ const arrayFlatten = function (array) {
     } else if (element == null) {
       result.push(element)
     } else if (typeof element.then == 'function') {
-      promises.push(element.then(curry2(arrayPush, result, __)))
+      promises.push(element.then(partial2(arrayPush, result, __)))
     } else if (typeof element[symbolIterator] == 'function') {
       for (const subElement of element) {
         result.push(subElement)
       }
     } else if (typeof element[symbolAsyncIterator] == 'function') {
       promises.push(asyncIteratorForEach(
-        element[symbolAsyncIterator](), curry2(arrayPush, result, __)))
+        element[symbolAsyncIterator](), partial2(arrayPush, result, __)))
     } else if (typeof element.chain == 'function') {
       const monadValue = element.chain(identity)
       isPromise(monadValue)
-        ? promises.push(monadValue.then(curry2(arrayPush, result, __)))
+        ? promises.push(monadValue.then(partial2(arrayPush, result, __)))
         : result.push(monadValue)
     } else if (typeof element.flatMap == 'function') {
       const monadValue = element.flatMap(identity)
       isPromise(monadValue)
-        ? promises.push(monadValue.then(curry2(arrayPush, result, __)))
+        ? promises.push(monadValue.then(partial2(arrayPush, result, __)))
         : result.push(monadValue)
     } else if (typeof element.reduce == 'function') {
       const folded = element.reduce(funcConcatSync(
-        getArg1, curry2(arrayPush, result, __)), null)
+        getArg1, partial2(arrayPush, result, __)), null)
       isPromise(folded) && promises.push(folded)
     } else if (element.constructor == Object) {
       for (const key in element) {

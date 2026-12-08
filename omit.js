@@ -1,7 +1,7 @@
 const isPromise = require('./_internal/isPromise')
 const deleteByPath = require('./_internal/deleteByPath')
 const copyDeep = require('./_internal/copyDeep')
-const curry2 = require('./_internal/curry2')
+const partial2 = require('./_internal/partial2')
 const __ = require('./_internal/placeholder')
 
 // _omit(source Object, paths Array<string>) -> result Object
@@ -101,19 +101,19 @@ const omit = function (...args) {
   const arg0 = args[0]
   const arg1 = args[1]
   if (typeof arg0 == 'string') {
-    return curry2(_omit, __, args)
+    return partial2(_omit, __, args)
   }
   if (typeof arg1 == 'string') {
     const argumentObject = args.shift()
     return isPromise(argumentObject)
-      ? argumentObject.then(curry2(_omit, __, args))
+      ? argumentObject.then(partial2(_omit, __, args))
       : _omit(argumentObject, args)
   }
   if (arg1 == null) {
-    return curry2(_omit, __, arg0)
+    return partial2(_omit, __, arg0)
   }
   if (isPromise(arg0)) {
-    return arg0.then(curry2(_omit, __, arg1))
+    return arg0.then(partial2(_omit, __, arg1))
   }
   return _omit(arg0, arg1)
 }

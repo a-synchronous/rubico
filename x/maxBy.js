@@ -1,6 +1,6 @@
 const get = require('../get')
 const __ = require('../_internal/placeholder')
-const curry2 = require('../_internal/curry2')
+const partial2 = require('../_internal/partial2')
 
 /**
  * @name _maxBy
@@ -67,7 +67,7 @@ const maxBy = function (...args) {
   if (args.length > 1) {
     return _maxBy(...args)
   }
-  return curry2(_maxBy, __, args[0])
+  return partial2(_maxBy, __, args[0])
 }
 
 module.exports = maxBy

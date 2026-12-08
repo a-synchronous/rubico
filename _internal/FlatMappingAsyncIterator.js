@@ -2,7 +2,7 @@ const isPromise = require('./isPromise')
 const genericReduce = require('./genericReduce')
 const symbolAsyncIterator = require('./symbolAsyncIterator')
 const arrayPush = require('./arrayPush')
-const curry3 = require('./curry3')
+const partial3 = require('./partial3')
 const __ = require('./placeholder')
 const promiseRace = require('./promiseRace')
 const sleep = require('./sleep')
@@ -43,7 +43,7 @@ const FlatMappingAsyncIterator = function (asyncIterator, flatMapper) {
         const monad = flatMapper(item)
         if (isPromise(monad)) {
           const bufferLoading =
-            monad.then(curry3(genericReduce, __, arrayPush, buffer))
+            monad.then(partial3(genericReduce, __, arrayPush, buffer))
           const promise = bufferLoading.then(() => promises.delete(promise))
           promises.add(promise)
         } else {

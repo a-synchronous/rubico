@@ -1,6 +1,6 @@
 const isPromise = require('./_internal/isPromise')
 const setByPath = require('./_internal/setByPath')
-const curry3 = require('./_internal/curry3')
+const partial3 = require('./_internal/partial3')
 const __ = require('./_internal/placeholder')
 
 /**
@@ -20,14 +20,14 @@ const _set = function (obj, path, value) {
     const actualValue = value(obj)
     if (isPromise(actualValue)) {
       return actualValue.then(
-        curry3(setByPath, obj, __, path)
+        partial3(setByPath, obj, __, path)
       )
     }
     return setByPath(obj, actualValue, path)
   }
   if (isPromise(value)) {
     return value.then(
-      curry3(setByPath, obj, __, path)
+      partial3(setByPath, obj, __, path)
     )
   }
   return setByPath(obj, value, path)
@@ -110,10 +110,10 @@ const _set = function (obj, path, value) {
 
 const set = function (arg0, arg1, arg2) {
   if (arg2 == null) {
-    return curry3(_set, __, arg0, arg1)
+    return partial3(_set, __, arg0, arg1)
   }
   if (isPromise(arg0)) {
-    return arg0.then(curry3(_set, __, arg1, arg2))
+    return arg0.then(partial3(_set, __, arg1, arg2))
   }
   return _set(arg0, arg1, arg2)
 }

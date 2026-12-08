@@ -1,7 +1,7 @@
 const isPromise = require('./isPromise')
 const promiseAll = require('./promiseAll')
 const __ = require('./placeholder')
-const curry3 = require('./curry3')
+const partial3 = require('./partial3')
 const callPropUnary = require('./callPropUnary')
 
 /**
@@ -24,7 +24,7 @@ const iteratorEvery = function (iterator, predicate) {
   }
   return promises.length == 0
     ? true
-    : promiseAll(promises).then(curry3(callPropUnary, __, 'every', Boolean))
+    : promiseAll(promises).then(partial3(callPropUnary, __, 'every', Boolean))
 }
 
 module.exports = iteratorEvery

@@ -1,7 +1,7 @@
 const isArray = require('../_internal/isArray')
 const isPromise = require('../_internal/isPromise')
 const __ = require('../_internal/placeholder')
-const curry2 = require('../_internal/curry2')
+const partial2 = require('../_internal/partial2')
 
 /**
  * @name _toSorted
@@ -89,14 +89,14 @@ const toSorted = function (arg0, arg1) {
     return _toSorted(arg0, arg1)
   }
   if (isPromise(arg0)) {
-    return arg0.then(curry2(_toSorted, __, arg1))
+    return arg0.then(partial2(_toSorted, __, arg1))
   }
   if (arg0 !== undefined && typeof arg0 != 'function') {
     throw new TypeError(
       'toSorted(comparator) - comparator must be a function or undefined'
     )
   }
-  return curry2(_toSorted, __, arg0)
+  return partial2(_toSorted, __, arg0)
 }
 
 module.exports = toSorted

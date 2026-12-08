@@ -1,6 +1,6 @@
 const areAnyValuesPromises = require('./_internal/areAnyValuesPromises')
 const promiseAll = require('./_internal/promiseAll')
-const curry3 = require('./_internal/curry3')
+const partial3 = require('./_internal/partial3')
 const __ = require('./_internal/placeholder')
 const funcApply2 = require('./_internal/funcApply2')
 
@@ -51,14 +51,14 @@ function _thunkifyArgs(func, context, args) {
  *  * [eq](/docs/eq)
  *  * [thunkify.call](/docs/thunkify.call)
  *  * [always](/docs/always)
- *  * [curry](/docs/curry)
+ *  * [partial](/docs/partial)
  *  * [__](/docs/__)
  *  * [Transducer.map](/docs/Transducer.map)
  *
  */
 const thunkify = function thunkify(func, ...args) {
   if (areAnyValuesPromises(args)) {
-    return promiseAll(args).then(curry3(_thunkifyArgs, func, this, __))
+    return promiseAll(args).then(partial3(_thunkifyArgs, func, this, __))
   }
   return _thunkifyArgs(func, this, args)
 }
@@ -124,14 +124,14 @@ const thunkify = function thunkify(func, ...args) {
  *  * [eq](/docs/eq)
  *  * [thunkify](/docs/thunkify)
  *  * [always](/docs/always)
- *  * [curry](/docs/curry)
+ *  * [partial](/docs/partial)
  *  * [__](/docs/__)
  *  * [Transducer.map](/docs/Transducer.map)
  *
  */
 thunkify.call = function thunkifyCall(func, context, ...args) {
   if (areAnyValuesPromises(args)) {
-    return promiseAll(args).then(curry3(_thunkifyArgs, func, context, __))
+    return promiseAll(args).then(partial3(_thunkifyArgs, func, context, __))
   }
   return _thunkifyArgs(func, context, args)
 }

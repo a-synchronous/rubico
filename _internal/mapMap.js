@@ -1,7 +1,7 @@
 const isPromise = require('./isPromise')
 const promiseAll = require('./promiseAll')
-const __ = require('./placeholder')
-const curry4 = require('./curry4')
+const _ = require('./placeholder')
+const partial4 = require('./partial4')
 const always = require('./always')
 const callPropBinary = require('./callPropBinary')
 
@@ -27,7 +27,7 @@ const mapMap = function (value, mapper, context) {
     const resultElement = mapper.call(context, element, key, value)
     if (isPromise(resultElement)) {
       promises.push(resultElement.then(
-        curry4(callPropBinary, result, 'set', key, __)))
+        partial4(callPropBinary, result, 'set', key, __)))
     } else {
       result.set(key, resultElement)
     }

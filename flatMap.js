@@ -7,7 +7,7 @@ const objectFlatMap = require('./_internal/objectFlatMap')
 const setFlatMap = require('./_internal/setFlatMap')
 const stringFlatMap = require('./_internal/stringFlatMap')
 const symbolIterator = require('./_internal/symbolIterator')
-const curry2 = require('./_internal/curry2')
+const partial2 = require('./_internal/partial2')
 const __ = require('./_internal/placeholder')
 
 /**
@@ -190,10 +190,10 @@ const _flatMap = function (value, flatMapper) {
  */
 const flatMap = (arg0, arg1) => {
   if (typeof arg0 == 'function') {
-    return curry2(_flatMap, __, arg0)
+    return partial2(_flatMap, __, arg0)
   }
   return isPromise(arg0)
-    ? arg0.then(curry2(_flatMap, __, arg1))
+    ? arg0.then(partial2(_flatMap, __, arg1))
     : _flatMap(arg0, arg1)
 }
 

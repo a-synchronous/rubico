@@ -1,6 +1,6 @@
 const isPromise = require('./isPromise')
 const __ = require('./placeholder')
-const curry4 = require('./curry4')
+const partial4 = require('./partial4')
 
 /**
  * @name mapReduceAsync
@@ -51,7 +51,7 @@ const mapReduce = function (map, reducer, result) {
   for (const [key, value] of mapEntriesIter) {
     result = reducer(result, value, key, map)
     if (isPromise(result)) {
-      return result.then(curry4(
+      return result.then(partial4(
         mapReduceAsync, map, reducer, __, mapEntriesIter))
     }
   }

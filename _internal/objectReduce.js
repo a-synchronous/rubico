@@ -1,6 +1,6 @@
 const isPromise = require('./isPromise')
 const __ = require('./placeholder')
-const curry5 = require('./curry5')
+const partial5 = require('./partial5')
 const objectKeys = require('./objectKeys')
 
 /**
@@ -50,7 +50,7 @@ const objectReduce = function (object, reducer, result) {
     const key = keys[index]
     result = reducer(result, object[key], key, object)
     if (isPromise(result)) {
-      return result.then(curry5(objectReduceAsync, object, reducer, __, keys, index))
+      return result.then(partial5(objectReduceAsync, object, reducer, __, keys, index))
     }
   }
   return result

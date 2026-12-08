@@ -1,6 +1,6 @@
 const promiseRace = require('./promiseRace')
 const __ = require('./placeholder')
-const curry2 = require('./curry2')
+const partial2 = require('./partial2')
 const isPromise = require('./isPromise')
 const LinkedList = require('./LinkedList')
 const symbolAsyncIterator = require('./symbolAsyncIterator')

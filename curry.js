@@ -1,20 +1,20 @@
 const areAnyValuesPromises = require('./_internal/areAnyValuesPromises')
 const promiseAll = require('./_internal/promiseAll')
 const __ = require('./_internal/placeholder')
-const curry4 = require('./_internal/curry4')
-const curryArity = require('./_internal/curryArity')
+const partial4 = require('./_internal/partial4')
+const partialArity = require('./_internal/partialArity')
 
 /**
- * @name curry
+ * @name partial
  *
  * @synopsis
  * ```coffeescript [specscript]
  * __ Symbol(placeholder)
  * argumentsWithPlaceholder Array<__|any>
  *
- * curry(func function, ...arguments) -> result any
- * curry(func function, ...argumentsWithPlaceholder) -> result any
- * curry(func function, ...argumentsWithPlaceholder) -> curriedFunction function
+ * partial(func function, ...arguments) -> result any
+ * partial(func function, ...argumentsWithPlaceholder) -> result any
+ * partial(func function, ...argumentsWithPlaceholder) -> curriedFunction function
  * ```
  *
  * @description
@@ -23,14 +23,14 @@ const curryArity = require('./_internal/curryArity')
  * ```javascript [playground]
  * const add = (a, b, c) => a + b + c
  *
- * console.log(curry(add, 'a', 'b', 'c'))
- * console.log(curry(add)('a', 'b', 'c'))
- * console.log(curry(add, 'a')('b', 'c'))
- * console.log(curry(add, 'a', 'b')('c'))
- * console.log(curry(add)('a')('b')('c'))
- * console.log(curry(add, __, 'b', 'c')('a'))
- * console.log(curry(add, __, __, 'c')('a', 'b'))
- * console.log(curry(add, __, __, 'c')(__, 'b')('a'))
+ * console.log(partial(add, 'a', 'b', 'c'))
+ * console.log(partial(add)('a', 'b', 'c'))
+ * console.log(partial(add, 'a')('b', 'c'))
+ * console.log(partial(add, 'a', 'b')('c'))
+ * console.log(partial(add)('a')('b')('c'))
+ * console.log(partial(add, __, 'b', 'c')('a'))
+ * console.log(partial(add, __, __, 'c')('a', 'b'))
+ * console.log(partial(add, __, __, 'c')(__, 'b')('a'))
  * ```
  *
  * Any promises in `arguments` or `argumentsWithPlaceholder` are resolved for their values before further execution.
@@ -38,9 +38,9 @@ const curryArity = require('./_internal/curryArity')
  * ```javascript [playground]
  * const add = (a, b, c) => a + b + c
  *
- * curry(add, Promise.resolve('a'), 'b', 'c').then(console.log)
+ * partial(add, Promise.resolve('a'), 'b', 'c').then(console.log)
  *
- * let curried = await curry(add, __, __, Promise.resolve('c'))
+ * let curried = await partial(add, __, __, Promise.resolve('c'))
  * curried = await curried(__, Promise.resolve('b'))
  * console.log(curried('a'))
  * ```
@@ -49,39 +49,39 @@ const curryArity = require('./_internal/curryArity')
  *  * [eq](/docs/eq)
  *  * [thunkify](/docs/thunkify)
  *  * [always](/docs/always)
- *  * [curry.arity](/docs/curry.arity)
- *  * [curry.call](/docs/curry.call)
+ *  * [partial.arity](/docs/partial.arity)
+ *  * [partial.call](/docs/partial.call)
  *  * [__](/docs/__)
  *  * [Transducer.map](/docs/Transducer.map)
  *
  */
-const curry = (func, ...args) => {
+const partial = (func, ...args) => {
   if (areAnyValuesPromises(args)) {
-    return promiseAll(args).then(curry4(curryArity, func.length, func, this, __))
+    return promiseAll(args).then(partial4(partialArity, func.length, func, this, __))
   }
-  return curryArity(func.length, func, this, args)
+  return partialArity(func.length, func, this, args)
 }
 
 /**
- * @name curry.arity
+ * @name partial.arity
  *
  * @synopsis
  * ```coffeescript [specscript]
  * __ Symbol(placeholder)
  * argumentsWithPlaceholder Array<__|any>
  *
- * curry.arity(n number, func function, ...arguments) -> result any
- * curry.arity(n number, func function, ...argumentsWithPlaceholder) -> result any
- * curry.arity(n number, func function, ...argumentsWithPlaceholder) -> curriedFunction function
+ * partial.arity(n number, func function, ...arguments) -> result any
+ * partial.arity(n number, func function, ...argumentsWithPlaceholder) -> result any
+ * partial.arity(n number, func function, ...argumentsWithPlaceholder) -> curriedFunction function
  * ```
  *
  * @description
- * [curry](/docs/curry) with specified arity (number of arguments taken by the function).
+ * [partial](/docs/partial) with specified arity (number of arguments taken by the function).
  *
  * ```javascript [playground]
  * const add = (a, b, c = 0) => a + b + c
  *
- * console.log(curry.arity(2, add, 1, 2))
+ * console.log(partial.arity(2, add, 1, 2))
  * ```
  *
  * Any promises in `arguments` or `argumentsWithPlaceholder` are resolved for their values before further execution.
@@ -89,41 +89,41 @@ const curry = (func, ...args) => {
  * ```javascript [playground]
  * const add = (a, b, c = 0) => a + b + c
  *
- * console.log(await curry.arity(2, add, Promise.resolve(1), 2))
+ * console.log(await partial.arity(2, add, Promise.resolve(1), 2))
  * ```
  *
  * See also:
  *  * [eq](/docs/eq)
  *  * [thunkify](/docs/thunkify)
  *  * [always](/docs/always)
- *  * [curry](/docs/curry)
- *  * [curry.call](/docs/curry.call)
+ *  * [partial](/docs/partial)
+ *  * [partial.call](/docs/partial.call)
  *  * [__](/docs/__)
  *  * [Transducer.map](/docs/Transducer.map)
  *
  */
-curry.arity = function curryArity_(arity, func, ...args) {
+partial.arity = function partialArity_(arity, func, ...args) {
   if (areAnyValuesPromises(args)) {
-    return promiseAll(args).then(curry4(curryArity, arity, func, this, __))
+    return promiseAll(args).then(partial4(partialArity, arity, func, this, __))
   }
-  return curryArity(arity, func, this, args)
+  return partialArity(arity, func, this, args)
 }
 
 /**
- * @name curry.call
+ * @name partial.call
  *
  * @synopsis
  * ```coffeescript [specscript]
  * __ Symbol(placeholder)
  * argumentsWithPlaceholder Array<__|any>
  *
- * curry.call(func function, context object, ...arguments) -> result any
- * curry.call(func function, context object, ...argumentsWithPlaceholder) -> result any
- * curry.call(func function, context object, ...argumentsWithPlaceholder) -> curriedFunction function
+ * partial.call(func function, context object, ...arguments) -> result any
+ * partial.call(func function, context object, ...argumentsWithPlaceholder) -> result any
+ * partial.call(func function, context object, ...argumentsWithPlaceholder) -> curriedFunction function
  * ```
  *
  * @description
- * [curry](/docs/curry) with the specified context.
+ * [partial](/docs/partial) with the specified context.
  *
  * ```javascript [playground]
  * class Point {
@@ -141,8 +141,8 @@ curry.arity = function curryArity_(arity, func, ...args) {
  *
  * const box = { x: 5, y: 10 }
  *
- * console.log(curry.call(point.toString, point))
- * console.log(curry.call(point.toString, box))
+ * console.log(partial.call(point.toString, point))
+ * console.log(partial.call(point.toString, box))
  * ```
  *
  * Any promises in `arguments` are resolved for their values during thunk creation.
@@ -164,25 +164,25 @@ curry.arity = function curryArity_(arity, func, ...args) {
  * const point1 = new Point(100, 100)
  * const point2 = new Point(200, 200)
  *
- * console.log(await curry.call(point1.distanceTo, point1, Promise.resolve(point2)))
+ * console.log(await partial.call(point1.distanceTo, point1, Promise.resolve(point2)))
  * ```
  *
  * See also:
  *  * [eq](/docs/eq)
  *  * [thunkify](/docs/thunkify)
  *  * [always](/docs/always)
- *  * [curry](/docs/curry)
- *  * [curry.arity](/docs/curry.arity)
+ *  * [partial](/docs/partial)
+ *  * [partial.arity](/docs/partial.arity)
  *  * [__](/docs/__)
  *  * [Transducer.map](/docs/Transducer.map)
  *
  */
-curry.call = function call(func, context, ...args) {
+partial.call = function call(func, context, ...args) {
   if (areAnyValuesPromises(args)) {
-    return promiseAll(args).then(curry4(curryArity, func.length, func, context, __))
+    return promiseAll(args).then(partial4(partialArity, func.length, func, context, __))
   }
-  return curryArity(func.length, func, context, args)
+  return partialArity(func.length, func, context, args)
 }
 
 
-module.exports = curry
+module.exports = partial

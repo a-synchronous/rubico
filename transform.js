@@ -1,6 +1,6 @@
 const isPromise = require('./_internal/isPromise')
 const __ = require('./_internal/placeholder')
-const curry3 = require('./_internal/curry3')
+const partial3 = require('./_internal/partial3')
 const genericTransform = require('./_internal/genericTransform')
 
 // _transform(collection any, transducer function, initialValue function|any) -> Promise
@@ -8,11 +8,11 @@ const _transform = function (collection, transducer, initialValue) {
   if (typeof initialValue == 'function') {
     const actualInitialValue = initialValue(collection)
     return isPromise(actualInitialValue)
-      ? actualInitialValue.then(curry3(genericTransform, collection, transducer, __))
+      ? actualInitialValue.then(partial3(genericTransform, collection, transducer, __))
       : genericTransform(collection, transducer, actualInitialValue)
   }
   return isPromise(initialValue)
-    ? initialValue.then(curry3(genericTransform, collection, transducer, __))
+    ? initialValue.then(partial3(genericTransform, collection, transducer, __))
     : genericTransform(collection, transducer, initialValue)
 }
 
@@ -230,10 +230,10 @@ const _transform = function (collection, transducer, initialValue) {
  */
 const transform = function (...args) {
   if (typeof args[0] == 'function') {
-    return curry3(_transform, __, args[0], args[1])
+    return partial3(_transform, __, args[0], args[1])
   }
   if (isPromise(args[0])) {
-    return args[0].then(curry3(_transform, __, args[1], args[2]))
+    return args[0].then(partial3(_transform, __, args[1], args[2]))
   }
   return _transform(args[0], args[1], args[2])
 }

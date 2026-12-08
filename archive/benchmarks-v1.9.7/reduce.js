@@ -3,8 +3,8 @@ const { reduce } = require('..')
 const R = require('ramda')
 const _ = require('lodash')
 const _fp = require('lodash/fp')
-const curry4 = require('../_internal/curry4')
-const curry5 = require('../_internal/curry5')
+const partial4 = require('../_internal/partial4')
+const partial5 = require('../_internal/partial5')
 const __ = require('../_internal/placeholder')
 const sha256 = require('../_internal/sha256')
 
@@ -354,7 +354,7 @@ const objectReduce3 = function (object, reducer, result) {
     const key = keys[index]
     result = reducer(result, object[key], key, object)
     if (isPromise(result)) {
-      return result.then(curry5(objectReduce3Async, object, reducer, __, keys, index))
+      return result.then(partial5(objectReduce3Async, object, reducer, __, keys, index))
     }
   }
   return result
@@ -584,7 +584,7 @@ const mapReduceEntries = function (map, reducer, result) {
   for (const [key, value] of mapEntriesIter) {
     result = reducer(result, value, key, map)
     if (isPromise(result)) {
-      return result.then(curry4(
+      return result.then(partial4(
         mapReduceEntriesAsync, map, reducer, __, mapEntriesIter))
     }
   }
@@ -619,7 +619,7 @@ const mapReduceEntriesArray = function (map, reducer, result) {
     const [key, value] = mapEntriesArray[index]
     result = reducer(result, value, key, map)
     if (isPromise(result)) {
-      return result.then(curry5(
+      return result.then(partial5(
         mapReduceEntriesArrayAsync, map, reducer, __, mapEntriesArray, index))
     }
   }

@@ -66,7 +66,7 @@ const pathToCodeBundle = pipe([
             pipe([
               (match, p1, offset, source, groups) => groups.path,
               path => `${path}.js`,
-              curry.arity(2, pathResolve, pathDirname(requiredPath), __),
+              partial.arity(2, pathResolve, pathDirname(requiredPath), __),
               ternary([
                 requiredPath => alreadyRequiredPaths.has(requiredPath),
                 always(''),
@@ -387,7 +387,7 @@ ${baseCodeBundle}export {
 
   eq, gt, lt, gte, lte,
 
-  thunkify, always, curry, __,
+  thunkify, always, partial, __,
 }
 
 export default ${name}
@@ -418,7 +418,7 @@ ${(await minify(`${baseCodeBundle}export {
 
   eq, gt, lt, gte, lte,
 
-  thunkify, always, curry, __,
+  thunkify, always, partial, __,
 }
 
 export default ${name}`)).code}
@@ -509,7 +509,7 @@ ${baseCodeBundle}return ${name}
       Transducer.forEach(pipe([
         get('distPath'),
         replace(process.env.HOME, '~'),
-        curry.arity(2, console.log, 'writing', __),
+        partial.arity(2, console.log, 'writing', __),
       ])),
     ]),
     {

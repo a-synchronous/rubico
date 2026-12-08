@@ -1,4 +1,4 @@
-const curry3 = require('./curry3')
+const partial3 = require('./partial3')
 const __ = require('./placeholder')
 const isPromise = require('./isPromise')
 const promiseAll = require('./promiseAll')

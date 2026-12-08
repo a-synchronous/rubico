@@ -31,7 +31,7 @@ function assertGlobal() {
   omit
   thunkify
   always
-  curry
+  partial
   __
   Transducer
 }
@@ -66,7 +66,7 @@ function assertGlobalNoTransducer() {
   omit
   thunkify
   always
-  curry
+  partial
   __
 }
 
@@ -100,7 +100,7 @@ function deleteGlobal() {
   delete globalThis.omit
   delete globalThis.thunkify
   delete globalThis.always
-  delete globalThis.curry
+  delete globalThis.partial
   delete globalThis.__
   delete globalThis.Transducer
 }
@@ -135,7 +135,7 @@ function assertRubico(rubico) {
   assert(rubico.omit)
   assert(rubico.thunkify)
   assert(rubico.always)
-  assert(rubico.curry)
+  assert(rubico.partial)
   assert(rubico.__)
 }
 

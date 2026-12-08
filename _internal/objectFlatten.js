@@ -1,5 +1,5 @@
 const __ = require('./placeholder')
-const curry2 = require('./curry2')
+const partial2 = require('./partial2')
 const getArg1 = require('./getArg1')
 const identity = require('./identity')
 const isPromise = require('./isPromise')
@@ -32,7 +32,7 @@ const symbolAsyncIterator = require('./symbolAsyncIterator')
 const objectFlatten = function (object) {
   const promises = [],
     result = {},
-    resultAssign = curry2(objectAssign, result, __),
+    resultAssign = partial2(objectAssign, result, __),
     resultAssignReducer = funcConcatSync(getArg1, resultAssign),
     getResult = () => result
 

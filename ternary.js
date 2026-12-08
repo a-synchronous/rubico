@@ -5,8 +5,8 @@ const arrayConditional = require('./_internal/arrayConditional')
 const areAllValuesNonfunctions = require('./_internal/areAllValuesNonfunctions')
 const nonfunctionsConditional = require('./_internal/nonfunctionsConditional')
 const __ = require('./_internal/placeholder')
-const curry3 = require('./_internal/curry3')
-const curryArgs3 = require('./_internal/curryArgs3')
+const partial3 = require('./_internal/partial3')
+const partialArgs3 = require('./_internal/partialArgs3')
 
 /**
  * @name ternary
@@ -126,12 +126,12 @@ const curryArgs3 = require('./_internal/curryArgs3')
  */
 const ternary = (...args) => {
   if (typeof args[0] == 'function') {
-    return curryArgs3(arrayConditional, args, __, -2)
+    return partialArgs3(arrayConditional, args, __, -2)
   }
   if (typeof args[1] == 'function') {
     const arg = args.shift()
     return isPromise(arg)
-      ? arg.then(curryArgs3(arrayConditional, args, __, -2))
+      ? arg.then(partialArgs3(arrayConditional, args, __, -2))
       : arrayConditional(args, [arg], -2)
   }
   if (args.length > 2 && areAllValuesNonfunctions(args)) {
@@ -142,10 +142,10 @@ const ternary = (...args) => {
     return nonfunctionsConditional(values, -2)
   }
   if (args.length == 0) {
-    return curryArgs3(arrayConditional, values, __, -2)
+    return partialArgs3(arrayConditional, values, __, -2)
   }
   if (areAnyValuesPromises(args)) {
-    return promiseAll(args).then(curry3(arrayConditional, values, __, -2))
+    return promiseAll(args).then(partial3(arrayConditional, values, __, -2))
   }
   return arrayConditional(values, args, -2)
 }

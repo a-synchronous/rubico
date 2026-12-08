@@ -1,7 +1,7 @@
 const isPromise = require('./isPromise')
 const promiseAll = require('./promiseAll')
 const objectSet = require('./objectSet')
-const curryArity = require('./curryArity')
+const partialArity = require('./partialArity')
 const spread2 = require('./spread2')
 const always = require('./always')
 
@@ -24,7 +24,7 @@ const objectMapEntries = function (object, mapper) {
       mapping = mapper([key, value])
     if (isPromise(mapping)) {
       promises.push(mapping.then(
-        spread2(curryArity(3, objectSet, this, [result]))))
+        spread2(partialArity(3, objectSet, this, [result]))))
     } else {
       result[mapping[0]] = mapping[1]
     }

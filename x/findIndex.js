@@ -3,7 +3,7 @@ const isPromise = require('../_internal/isPromise')
 const thunkConditional = require('../_internal/thunkConditional')
 const __ = require('../_internal/placeholder')
 const always = require('../_internal/always')
-const curry3 = require('../_internal/curry3')
+const partial3 = require('../_internal/partial3')
 const thunkify3 = require('../_internal/thunkify3')
 
 /**
@@ -61,7 +61,7 @@ const findIndex = predicate => function findingIndex(array) {
   while (++index < length) {
     const predication = predicate(array[index])
     if (isPromise(predication)) {
-      return predication.then(curry3(
+      return predication.then(partial3(
         thunkConditional,
         __,
         always(index),

@@ -1,10 +1,10 @@
 const isPromise = require('./isPromise')
 const areAnyValuesPromises = require('./areAnyValuesPromises')
 const __ = require('./placeholder')
-const curry2 = require('./curry2')
-const curry3 = require('./curry3')
-const curry4 = require('./curry4')
-const curryArgs4 = require('./curryArgs4')
+const partial2 = require('./partial2')
+const partial3 = require('./partial3')
+const partial4 = require('./partial4')
+const partialArgs4 = require('./partialArgs4')
 const spread2 = require('./spread2')
 const promiseAll = require('./promiseAll')
 const leftResolverRightResolverCompare = require('./leftResolverRightResolverCompare')
@@ -15,7 +15,7 @@ const leftValueRightValueCompare = require('./leftValueRightValueCompare')
 // ComparisonOperator(comparator function) -> operator function
 const ComparisonOperator = comparator => function operator(...args) {
   if (args.length < 2) {
-    return curry3(leftValueRightValueCompare, comparator, args[0], __)
+    return partial3(leftValueRightValueCompare, comparator, args[0], __)
   }
 
   const right = args.pop()
@@ -25,12 +25,12 @@ const ComparisonOperator = comparator => function operator(...args) {
 
   if (isLeftResolver && isRightResolver) {
     if (args.length == 0) {
-      return curryArgs4(
+      return partialArgs4(
         leftResolverRightResolverCompare, __, comparator, left, right,
       )
     }
     if (areAnyValuesPromises(args)) {
-      return promiseAll(args).then(curry4(
+      return promiseAll(args).then(partial4(
         leftResolverRightResolverCompare, __, comparator, left, right,
       ))
     }
@@ -39,12 +39,12 @@ const ComparisonOperator = comparator => function operator(...args) {
 
   if (isLeftResolver) {
     if (args.length == 0) {
-      return curryArgs4(
+      return partialArgs4(
         leftResolverRightValueCompare, __, comparator, left, right,
       )
     }
     if (areAnyValuesPromises(args)) {
-      return promiseAll(args).then(curry4(
+      return promiseAll(args).then(partial4(
         leftResolverRightValueCompare, __, comparator, left, right,
       ))
     }
@@ -53,12 +53,12 @@ const ComparisonOperator = comparator => function operator(...args) {
 
   if (isRightResolver) {
     if (args.length == 0) {
-      return curryArgs4(
+      return partialArgs4(
         leftValueRightResolverCompare, __, comparator, left, right,
       )
     }
     if (areAnyValuesPromises(args)) {
-      return promiseAll(args).then(curry4(
+      return promiseAll(args).then(partial4(
         leftValueRightResolverCompare, __, comparator, left, right,
       ))
     }

@@ -5,8 +5,8 @@ const promiseAll = require('./_internal/promiseAll')
 const promiseObjectAll = require('./_internal/promiseObjectAll')
 const isArray = require('./_internal/isArray')
 const __ = require('./_internal/placeholder')
-const curry2 = require('./_internal/curry2')
-const curryArgs2 = require('./_internal/curryArgs2')
+const partial2 = require('./_internal/partial2')
+const partialArgs2 = require('./_internal/partialArgs2')
 const functionArrayAll = require('./_internal/functionArrayAll')
 const functionArrayAllSeries = require('./_internal/functionArrayAllSeries')
 const functionObjectAllSeries = require('./_internal/functionObjectAllSeries')
@@ -138,8 +138,8 @@ const all = function (...args) {
       return _allValues(resolversOrValues)
     }
     return isArray(resolversOrValues)
-      ? curryArgs2(functionArrayAll, resolversOrValues, __)
-      : curryArgs2(functionObjectAll, resolversOrValues, __)
+      ? partialArgs2(functionArrayAll, resolversOrValues, __)
+      : partialArgs2(functionObjectAll, resolversOrValues, __)
   }
 
   const resolversOrValues = args[args.length - 1]
@@ -148,9 +148,9 @@ const all = function (...args) {
   if (areAnyValuesPromises(argValues)) {
     return isArray(resolversOrValues)
       ? promiseAll(argValues)
-        .then(curry2(functionArrayAll, resolversOrValues, __))
+        .then(partial2(functionArrayAll, resolversOrValues, __))
       : promiseAll(argValues)
-        .then(curry2(functionObjectAll, resolversOrValues, __))
+        .then(partial2(functionObjectAll, resolversOrValues, __))
   }
 
   return isArray(resolversOrValues)
@@ -203,8 +203,8 @@ all.series = function allSeries(...args) {
       return _allValues(resolversOrValues)
     }
     return isArray(resolversOrValues)
-      ? curryArgs2(functionArrayAllSeries, resolversOrValues, __)
-      : curryArgs2(functionObjectAllSeries, resolversOrValues, __)
+      ? partialArgs2(functionArrayAllSeries, resolversOrValues, __)
+      : partialArgs2(functionObjectAllSeries, resolversOrValues, __)
   }
 
   const resolversOrValues = args[args.length - 1]
@@ -213,9 +213,9 @@ all.series = function allSeries(...args) {
   if (areAnyValuesPromises(argValues)) {
     return isArray(resolversOrValues)
       ? promiseAll(argValues)
-        .then(curry2(functionArrayAllSeries, resolversOrValues, __))
+        .then(partial2(functionArrayAllSeries, resolversOrValues, __))
       : promiseAll(argValues)
-        .then(curry2(functionObjectAllSeries, resolversOrValues, __))
+        .then(partial2(functionObjectAllSeries, resolversOrValues, __))
   }
 
   return isArray(resolversOrValues)

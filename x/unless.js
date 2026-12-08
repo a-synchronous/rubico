@@ -2,7 +2,7 @@ const isPromise = require('../_internal/isPromise')
 const always = require('../_internal/always')
 const __ = require('../_internal/placeholder')
 const thunkify1 = require('../_internal/thunkify1')
-const curry3 = require('../_internal/curry3')
+const partial3 = require('../_internal/partial3')
 const thunkConditional = require('../_internal/thunkConditional')
 
 /**
@@ -36,7 +36,7 @@ const unless = (predicate, func) => function unlessFunc(value) {
   const predication = predicate(value)
   if (isPromise(predication)) {
     return predication.then(
-      curry3(thunkConditional, __, always(value), thunkify1(func, value))
+      partial3(thunkConditional, __, always(value), thunkify1(func, value))
     )
   }
   if (!predication) {

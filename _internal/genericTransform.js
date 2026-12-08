@@ -3,8 +3,8 @@ const isArray = require('./isArray')
 const isBinary = require('./isBinary')
 const callPropUnary = require('./callPropUnary')
 const __ = require('./placeholder')
-const curry2 = require('./curry2')
-const curry3 = require('./curry3')
+const partial2 = require('./partial2')
+const partial3 = require('./partial3')
 const always = require('./always')
 const noop = require('./noop')
 const genericReduce = require('./genericReduce')
@@ -60,7 +60,7 @@ const genericTransform = function (collection, transducer, accum) {
   if (isBinary(accum)) {
     const intermediateArray = genericReduce(collection, transducer(arrayExtend), [])
     return isPromise(intermediateArray)
-      ? intermediateArray.then(curry2(binaryExtend, accum, __))
+      ? intermediateArray.then(partial2(binaryExtend, accum, __))
       : binaryExtend(accum, intermediateArray)
   }
   if (accum == null) {
@@ -71,7 +71,7 @@ const genericTransform = function (collection, transducer, accum) {
   if (typeof accum == 'string' || constructor == String) {
     const result = genericReduce(collection, transducer(arrayExtend), [accum])
     return isPromise(result)
-      ? result.then(curry3(callPropUnary, __, 'join', ''))
+      ? result.then(partial3(callPropUnary, __, 'join', ''))
       : result.join('')
   }
   if (typeof accum.concat == 'function') {

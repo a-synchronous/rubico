@@ -1,7 +1,7 @@
 const __ = require('./placeholder')
 
 /**
- * @name curry1
+ * @name partial1
  *
  * @synopsis
  * ```coffeescript [specscript]
@@ -11,14 +11,14 @@ const __ = require('./placeholder')
  *   arg0 __|any,
  *   _arg0 __|any
  *
- * curry1(func, arg0) -> curried _arg0=>function|any
+ * partial1(func, arg0) -> curried _arg0=>function|any
  * ```
  *
  * @description
- * Curry a unary function.
+ * partial a unary function.
  */
-const curry1 = (func, arg0) => arg0 == __
-  ? _arg0 => curry1(func, _arg0)
+const partial1 = (func, arg0) => arg0 == __
+  ? _arg0 => partial1(func, _arg0)
   : func(arg0)
 
-module.exports = curry1
+module.exports = partial1

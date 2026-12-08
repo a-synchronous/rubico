@@ -1,4 +1,4 @@
-const curry3 = require('./curry3')
+const partial3 = require('./partial3')
 const __ = require('./placeholder')
 const thunkify2 = require('./thunkify2')
 const thunkConditional = require('./thunkConditional')
@@ -27,7 +27,7 @@ const reducerFilter = (
 ) => function filteringReducer(result, element) {
   const shouldInclude = predicate(element)
   return isPromise(shouldInclude)
-    ? shouldInclude.then(curry3(
+    ? shouldInclude.then(partial3(
       thunkConditional,
       __,
       thunkify2(reducer, result, element),

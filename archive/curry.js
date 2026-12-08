@@ -1,13 +1,13 @@
-const curryFunction = (fn, ...args) => {
+const partialFunction = (fn, ...args) => {
   if (args.length >= fn.length) return fn(...args)
-  return (...moreArgs) => curryFunction(fn, ...args.concat(moreArgs))
+  return (...moreArgs) => partialFunction(fn, ...args.concat(moreArgs))
 }
 
-const curry = fn => {
+const partial = fn => {
   if (typeof fn !== 'function') {
-    throw new TypeError('curry(f); f is not a function')
+    throw new TypeError('partial(f); f is not a function')
   }
-  return (...args) => curryFunction(fn, ...args)
+  return (...args) => partialFunction(fn, ...args)
 }
 
-module.exports = curry
+module.exports = partial

@@ -1,5 +1,5 @@
 const reducerAnySync = require('./reducerAnySync')
-const curry2 = require('./curry2')
+const partial2 = require('./partial2')
 const __ = require('./placeholder')
 const isPromise = require('./isPromise')
 
@@ -19,7 +19,7 @@ const isPromise = require('./isPromise')
  */
 const reducerSome = predicate => function anyReducer(result, element) {
   return result === true ? result
-    : isPromise(result) ? result.then(curry2(reducerAnySync(predicate), __, element))
+    : isPromise(result) ? result.then(partial2(reducerAnySync(predicate), __, element))
     : result ? true : predicate(element)
 }
 

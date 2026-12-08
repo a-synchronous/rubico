@@ -3,7 +3,7 @@ const thunkConditional = require('./thunkConditional')
 const thunkifyArgs = require('./thunkifyArgs')
 const thunkify3 = require('./thunkify3')
 const __ = require('./placeholder')
-const curry3 = require('./curry3')
+const partial3 = require('./partial3')
 const always = require('./always')
 
 /**
@@ -36,7 +36,7 @@ const arrayConditional = function (array, args, funcsIndex) {
       : predicate
 
     if (isPromise(predication)) {
-      return predication.then(curry3(
+      return predication.then(partial3(
         thunkConditional,
         __,
         typeof resolverOrValue == 'function'

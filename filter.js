@@ -1,5 +1,5 @@
 const __ = require('./_internal/placeholder')
-const curry2 = require('./_internal/curry2')
+const partial2 = require('./_internal/partial2')
 const FilteringIterator = require('./_internal/FilteringIterator')
 const FilteringAsyncIterator = require('./_internal/FilteringAsyncIterator')
 const isArray = require('./_internal/isArray')
@@ -241,10 +241,10 @@ const _filter = function (value, predicate) {
  */
 const filter = function (arg0, arg1) {
   if (typeof arg0 == 'function') {
-    return curry2(_filter, __, arg0)
+    return partial2(_filter, __, arg0)
   }
   return isPromise(arg0)
-    ? arg0.then(curry2(_filter, __, arg1))
+    ? arg0.then(partial2(_filter, __, arg1))
     : _filter(arg0, arg1)
 }
 

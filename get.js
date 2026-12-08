@@ -1,8 +1,8 @@
 const isPromise = require('./_internal/isPromise')
 const promiseAll = require('./_internal/promiseAll')
 const __ = require('./_internal/placeholder')
-const curry2 = require('./_internal/curry2')
-const curry3 = require('./_internal/curry3')
+const partial2 = require('./_internal/partial2')
+const partial3 = require('./_internal/partial3')
 const funcApply = require('./_internal/funcApply')
 const isArray = require('./_internal/isArray')
 const isObject = require('./_internal/isObject')
@@ -122,10 +122,10 @@ const _get = function (object, path, defaultValue) {
 
 const get = function (arg0, arg1, arg2) {
   if (typeof arg0 == 'string' || typeof arg0 == 'number' || isArray(arg0)) {
-    return curry3(_get, __, arg0, arg1)
+    return partial3(_get, __, arg0, arg1)
   }
   if (isPromise(arg0) || isPromise(arg2)) {
-    return promiseAll([arg0, arg1, arg2]).then(curry2(funcApply, _get, __))
+    return promiseAll([arg0, arg1, arg2]).then(partial2(funcApply, _get, __))
   }
   return _get(arg0, arg1, arg2)
 }

@@ -2,7 +2,7 @@ const isPromise = require('./isPromise')
 const thunkify4 = require('./thunkify4')
 const thunkConditional = require('./thunkConditional')
 const __ = require('./placeholder')
-const curry3 = require('./curry3')
+const partial3 = require('./partial3')
 const noop = require('./noop')
 const always = require('./always')
 const callPropBinary = require('./callPropBinary')
@@ -33,7 +33,7 @@ const mapFilter = function (map, predicate) {
   for (const [key, element] of map) {
     const predication = predicate(element, key, map)
     if (isPromise(predication)) {
-      promises.push(predication.then(curry3(thunkConditional,
+      promises.push(predication.then(partial3(thunkConditional,
         __,
         thunkify4(callPropBinary, result, 'set', key, element),
         noop)))

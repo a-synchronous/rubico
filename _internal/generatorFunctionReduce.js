@@ -1,5 +1,5 @@
 const funcConcatSync = require('./funcConcatSync')
-const curry3 = require('./curry3')
+const partial3 = require('./partial3')
 const __ = require('./placeholder')
 const iteratorReduce = require('./iteratorReduce')
 
@@ -25,6 +25,6 @@ const generatorFunctionReduce = (
   generatorFunction, reducer, result,
 ) => funcConcatSync(
   generatorFunction,
-  curry3(iteratorReduce, __, reducer, result))
+  partial3(iteratorReduce, __, reducer, result))
 
 module.exports = generatorFunctionReduce

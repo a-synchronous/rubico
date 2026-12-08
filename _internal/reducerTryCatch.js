@@ -1,7 +1,7 @@
 const isPromise = require('./isPromise')
 const __ = require('./placeholder')
-const curry5 = require('./curry5')
-const curry2 = require('./curry2')
+const partial5 = require('./partial5')
+const partial2 = require('./partial2')
 
 /**
  * @name _reducerTryCatchErrorHandler
@@ -20,7 +20,7 @@ const _reducerTryCatchErrorHandler = function (
   catcher, reducer, error, accum, element,
 ) {
   const c = catcher(error, element)
-  return isPromise(c) ? c.then(curry2(reducer, accum, __)) : reducer(accum, c)
+  return isPromise(c) ? c.then(partial2(reducer, accum, __)) : reducer(accum, c)
 }
 
 /**
@@ -41,7 +41,7 @@ const reducerTryCatch = function (reducer, transducerTryer, catcher) {
   return function errorHandlingReducer(accum, element) {
     try {
       const ret = finalReducer(accum, element)
-      return isPromise(ret) ? ret.catch(curry5(
+      return isPromise(ret) ? ret.catch(partial5(
         _reducerTryCatchErrorHandler, catcher, reducer, __, accum, element,
       )) : ret
     } catch (error) {

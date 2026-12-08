@@ -1,6 +1,6 @@
 const __ = require('./placeholder')
 const isPromise = require('./isPromise')
-const curry3 = require('./curry3')
+const partial3 = require('./partial3')
 const thunkify3 = require('./thunkify3')
 const mapSet = require('./mapSet')
 const funcConcat = require('./funcConcat')
@@ -50,7 +50,7 @@ const mapMapSeries = function (map, f) {
     const resultElement = f(iteration.value[1])
     if (isPromise(resultElement)) {
       return resultElement.then(funcConcat(
-        curry3(mapSet, result, key, __),
+        partial3(mapSet, result, key, __),
         thunkify3(_mapMapSeriesAsync, iterator, f, result),
       ))
     }

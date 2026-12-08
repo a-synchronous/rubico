@@ -1,5 +1,5 @@
 const __ = require('./placeholder')
-const curry3 = require('./curry3')
+const partial3 = require('./partial3')
 const isPromise = require('./isPromise')
 
 /**
@@ -64,7 +64,7 @@ const iteratorReduce = function (iterator, reducer, result) {
   while (!iteration.done) {
     result = reducer(result, iteration.value)
     if (isPromise(result)) {
-      return result.then(curry3(iteratorReduceAsync, iterator, reducer, __))
+      return result.then(partial3(iteratorReduceAsync, iterator, reducer, __))
     }
     iteration = iterator.next()
   }

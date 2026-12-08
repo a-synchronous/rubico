@@ -1,7 +1,7 @@
 const isPromise = require('./_internal/isPromise')
 const promiseAll = require('./_internal/promiseAll')
 const __ = require('./_internal/placeholder')
-const curry3 = require('./_internal/curry3')
+const partial3 = require('./_internal/partial3')
 const catcherApply = require('./_internal/catcherApply')
 const areAnyValuesPromises = require('./_internal/areAnyValuesPromises')
 
@@ -10,7 +10,7 @@ const _tryCatch = function (tryer, catcher, args) {
   try {
     const result = tryer(...args)
     return isPromise(result)
-      ? result.catch(curry3(catcherApply, catcher, __, args))
+      ? result.catch(partial3(catcherApply, catcher, __, args))
       : result
   } catch (error) {
     return catcher(error, ...args)
@@ -110,7 +110,7 @@ const tryCatch = function (...args) {
       tryer = args.pop()
     if (areAnyValuesPromises(args)) {
       return promiseAll(args)
-        .then(curry3(_tryCatch, tryer, catcher, __))
+        .then(partial3(_tryCatch, tryer, catcher, __))
     }
     return _tryCatch(tryer, catcher, args)
   }

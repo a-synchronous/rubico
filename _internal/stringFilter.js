@@ -1,5 +1,5 @@
 const isPromise = require('./isPromise')
-const curry3 = require('./curry3')
+const partial3 = require('./partial3')
 const __ = require('./placeholder')
 const arrayFilter = require('./arrayFilter')
 const callPropUnary = require('./callPropUnary')
@@ -22,7 +22,7 @@ const callPropUnary = require('./callPropUnary')
 const stringFilter = function (string, predicate) {
   const filteredCharactersArray = arrayFilter(string, predicate)
   return isPromise(filteredCharactersArray)
-    ? filteredCharactersArray.then(curry3(callPropUnary, __, 'join', ''))
+    ? filteredCharactersArray.then(partial3(callPropUnary, __, 'join', ''))
     : filteredCharactersArray.join('')
 }
 

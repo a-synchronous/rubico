@@ -1,6 +1,6 @@
 const isPromise = require('./_internal/isPromise')
 const __ = require('./_internal/placeholder')
-const curry2 = require('./_internal/curry2')
+const partial2 = require('./_internal/partial2')
 const isArray = require('./_internal/isArray')
 const arrayEvery = require('./_internal/arrayEvery')
 const mapEvery = require('./_internal/mapEvery')
@@ -149,10 +149,10 @@ const _every = function (collection, predicate) {
  */
 const every = function (arg0, arg1) {
   if (typeof arg0 == 'function') {
-    return curry2(_every, __, arg0)
+    return partial2(_every, __, arg0)
   }
   return isPromise(arg0)
-    ? arg0.then(curry2(_every, __, arg1))
+    ? arg0.then(partial2(_every, __, arg1))
     : _every(arg0, arg1)
 }
 

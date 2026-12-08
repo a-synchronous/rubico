@@ -1,6 +1,6 @@
 const isPromise = require('./_internal/isPromise')
 const __ = require('./_internal/placeholder')
-const curry3 = require('./_internal/curry3')
+const partial3 = require('./_internal/partial3')
 const genericReduce = require('./_internal/genericReduce')
 
 // _reduce(collection any, reducer function, initial function|any) -> Promise
@@ -8,11 +8,11 @@ const _reduce = function (collection, reducer, initial) {
   if (typeof initial == 'function') {
     const actualInitialValue = initial(collection)
     return isPromise(actualInitialValue)
-      ? actualInitialValue.then(curry3(genericReduce, collection, reducer, __))
+      ? actualInitialValue.then(partial3(genericReduce, collection, reducer, __))
       : genericReduce(collection, reducer, actualInitialValue)
   }
   return isPromise(initial)
-    ? initial.then(curry3(genericReduce, collection, reducer, __))
+    ? initial.then(partial3(genericReduce, collection, reducer, __))
     : genericReduce(collection, reducer, initial)
 }
 
@@ -222,10 +222,10 @@ const _reduce = function (collection, reducer, initial) {
 
 const reduce = function (...args) {
   if (typeof args[0] == 'function') {
-    return curry3(_reduce, __, args[0], args[1])
+    return partial3(_reduce, __, args[0], args[1])
   }
   if (isPromise(args[0])) {
-    return args[0].then(curry3(_reduce, __, args[1], args[2]))
+    return args[0].then(partial3(_reduce, __, args[1], args[2]))
   }
   return _reduce(args[0], args[1], args[2])
 }

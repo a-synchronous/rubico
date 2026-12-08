@@ -3,7 +3,7 @@ const isArray = require('../_internal/isArray')
 const isPromise = require('../_internal/isPromise')
 const promiseAll = require('../_internal/promiseAll')
 const spread2 = require('../_internal/spread2')
-const curry2 = require('../_internal/curry2')
+const partial2 = require('../_internal/partial2')
 const objectKeysLength = require('../_internal/objectKeysLength')
 const symbolIterator = require('../_internal/symbolIterator')
 const sameValueZero = require('../_internal/sameValueZero')
@@ -166,10 +166,10 @@ const isDeepEqual = function (left, right) {
         ]).then(spread2(areValuesDeepEqual))
       }
       if (isLeftPromise) {
-        return leftValue.then(curry2(areValuesDeepEqual, __, rightValue))
+        return leftValue.then(partial2(areValuesDeepEqual, __, rightValue))
       }
       if (isRightPromise) {
-        return rightValue.then(curry2(areValuesDeepEqual, leftValue, __))
+        return rightValue.then(partial2(areValuesDeepEqual, leftValue, __))
       }
       return areValuesDeepEqual(leftValue, rightValue)
     }
@@ -179,7 +179,7 @@ const isDeepEqual = function (left, right) {
     return function isDeepEqualBy(value) {
       const leftValue = left(value)
       return isPromise(leftValue)
-        ? leftValue.then(curry2(areValuesDeepEqual, __, right))
+        ? leftValue.then(partial2(areValuesDeepEqual, __, right))
         : areValuesDeepEqual(leftValue, right)
     }
   }
@@ -188,7 +188,7 @@ const isDeepEqual = function (left, right) {
     return function isDeepEqualBy(value) {
       const rightValue = right(value)
       return isPromise(rightValue)
-        ? rightValue.then(curry2(areValuesDeepEqual, left, __))
+        ? rightValue.then(partial2(areValuesDeepEqual, left, __))
         : areValuesDeepEqual(left, rightValue)
     }
   }

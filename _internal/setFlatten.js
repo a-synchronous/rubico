@@ -1,5 +1,5 @@
 const __ = require('./placeholder')
-const curry3 = require('./curry3')
+const partial3 = require('./partial3')
 const identity = require('./identity')
 const isPromise = require('./isPromise')
 const isArray = require('./isArray')
@@ -31,7 +31,7 @@ const setFlatten = function (set) {
     promises = [],
     result = new Set(),
     resultAddReducer = (_, subElement) => result.add(subElement),
-    resultAdd = curry3(callPropUnary, result, 'add', __),
+    resultAdd = partial3(callPropUnary, result, 'add', __),
     getResult = () => result
 
   for (const element of set) {

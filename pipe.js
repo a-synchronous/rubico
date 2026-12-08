@@ -3,7 +3,7 @@ const areAnyValuesPromises = require('./_internal/areAnyValuesPromises')
 const promiseAll = require('./_internal/promiseAll')
 const funcConcat = require('./_internal/funcConcat')
 const funcApply = require('./_internal/funcApply')
-const curry2 = require('./_internal/curry2')
+const partial2 = require('./_internal/partial2')
 const __ = require('./_internal/placeholder')
 
 /**
@@ -98,7 +98,7 @@ const pipe = function (...args) {
   }
 
   if (areAnyValuesPromises(args)) {
-    return promiseAll(args).then(curry2(funcApply, pipeline, __))
+    return promiseAll(args).then(partial2(funcApply, pipeline, __))
   }
 
   return pipeline(...args)

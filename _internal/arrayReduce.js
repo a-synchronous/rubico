@@ -1,6 +1,6 @@
 const isPromise = require('./isPromise')
 const __ = require('./placeholder')
-const curry4 = require('./curry4')
+const partial4 = require('./partial4')
 
 /**
  * @name arrayReduceAsync
@@ -52,7 +52,7 @@ const arrayReduce = function (array, reducer, result) {
   while (++index < arrayLength) {
     result = reducer(result, array[index], index, array)
     if (isPromise(result)) {
-      return result.then(curry4(arrayReduceAsync, array, reducer, __, index))
+      return result.then(partial4(arrayReduceAsync, array, reducer, __, index))
     }
   }
   return result

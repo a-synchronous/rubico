@@ -1,6 +1,6 @@
 const isPromise = require('./isPromise')
 const __ = require('./placeholder')
-const curry2 = require('./curry2')
+const partial2 = require('./partial2')
 
 /**
  * @name reducerConcat
@@ -20,7 +20,7 @@ const reducerConcat = (
 ) => function pipedReducer(result, element) {
   const intermediate = reducerA(result, element)
   return isPromise(intermediate)
-    ? intermediate.then(curry2(reducerB, __, element))
+    ? intermediate.then(partial2(reducerB, __, element))
     : reducerB(intermediate, element)
 }
 

@@ -1,6 +1,6 @@
 const funcConcat = require('./funcConcat')
 const __ = require('./placeholder')
-const curry2 = require('./curry2')
+const partial2 = require('./partial2')
 const arrayMap = require('./arrayMap')
 const isPromise = require('./isPromise')
 const arrayFlatten = require('./arrayFlatten')
@@ -25,7 +25,7 @@ const arrayJoin = require('./arrayJoin')
  */
 const arrayFlattenToString = funcConcat(
   arrayFlatten,
-  curry2(arrayJoin, __, ''))
+  partial2(arrayJoin, __, ''))
 
 /**
  * @name stringFlatMap

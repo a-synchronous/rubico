@@ -3,8 +3,8 @@ const MappingIterator = require('./_internal/MappingIterator')
 const MappingAsyncIterator = require('./_internal/MappingAsyncIterator')
 const SerialMappingAsyncIterator = require('./_internal/SerialMappingAsyncIterator')
 const __ = require('./_internal/placeholder')
-const curry2 = require('./_internal/curry2')
-const curry3 = require('./_internal/curry3')
+const partial2 = require('./_internal/partial2')
+const partial3 = require('./_internal/partial3')
 const isArray = require('./_internal/isArray')
 const isObject = require('./_internal/isObject')
 const arrayMap = require('./_internal/arrayMap')
@@ -255,10 +255,10 @@ const _map = function (value, f, context) {
  */
 const map = function (arg0, arg1) {
   if (arg1 == null) {
-    return curry2(_map, __, arg0)
+    return partial2(_map, __, arg0)
   }
   return isPromise(arg0)
-    ? arg0.then(curry2(_map, __, arg1))
+    ? arg0.then(partial2(_map, __, arg1))
     : _map(arg0, arg1)
 }
 
@@ -322,10 +322,10 @@ const map = function (arg0, arg1) {
  */
 map.call = function call(arg0, arg1, arg2) {
   if (arg2 == null) {
-    return curry3(_map, __, arg0, arg1)
+    return partial3(_map, __, arg0, arg1)
   }
   return isPromise(arg0)
-    ? arg0.then(curry3(_map, __, arg1, arg2))
+    ? arg0.then(partial3(_map, __, arg1, arg2))
     : _map(arg0, arg1, arg2)
 }
 
@@ -426,10 +426,10 @@ const _mapEntries = (value, f) => {
  */
 map.entries = function mapEntries(arg0, arg1) {
   if (arg1 == null) {
-    return curry2(_mapEntries, __, arg0)
+    return partial2(_mapEntries, __, arg0)
   }
   return isPromise(arg0)
-    ? arg0.then(curry2(_mapEntries, __, arg1))
+    ? arg0.then(partial2(_mapEntries, __, arg1))
     : _mapEntries(arg0, arg1)
 }
 
@@ -541,10 +541,10 @@ const _mapSeries = function (functor, f) {
  */
 map.series = function mapSeries(arg0, arg1) {
   if (arg1 == null) {
-    return curry2(_mapSeries, __, arg0)
+    return partial2(_mapSeries, __, arg0)
   }
   return isPromise(arg0)
-    ? arg0.then(curry2(_mapSeries, __, arg1))
+    ? arg0.then(partial2(_mapSeries, __, arg1))
     : _mapSeries(arg0, arg1)
 }
 
@@ -639,10 +639,10 @@ const _mapPool = function (f, concurrency, mapper) {
  */
 map.pool = function mapPool(arg0, arg1, arg2) {
   if (arg2 == null) {
-    return curry3(_mapPool, __, arg0, arg1)
+    return partial3(_mapPool, __, arg0, arg1)
   }
   return isPromise(arg0)
-    ? arg0.then(curry3(_mapPool, __, arg1, arg2))
+    ? arg0.then(partial3(_mapPool, __, arg1, arg2))
     : _mapPool(arg0, arg1, arg2)
 }
 

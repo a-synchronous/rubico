@@ -64,36 +64,36 @@ const switchCase10 = funcConditionalRegularCalls
 
 const switchCase2 = funcs => (...args) => arraySwitchCase(funcs, args, 0)
 
-// argument resolver for curry2
-const curry2ResolveArg0 = (
+// argument resolver for partial2
+const partial2ResolveArg0 = (
   baseFunc, arg1,
 ) => function arg0Resolver(arg0) {
   return baseFunc(arg0, arg1)
 }
 
-// argument resolver for curry2
-const curry2ResolveArg1 = (
+// argument resolver for partial2
+const partial2ResolveArg1 = (
   baseFunc, arg0,
 ) => function arg1Resolver(arg1) {
   return baseFunc(arg0, arg1)
 }
 
 /**
- * @name curry2
+ * @name partial2
  *
  * @synopsis
  * __ = Symbol('placeholder')
  *
- * curry2(
+ * partial2(
  *   baseFunc function,
  *   arg0 __|any,
  *   arg1 __|any,
  * ) -> function
  */
-const curry2 = function (baseFunc, arg0, arg1) {
+const partial2 = function (baseFunc, arg0, arg1) {
   return arg0 == __
-    ? curry2ResolveArg0(baseFunc, arg1)
-    : curry2ResolveArg1(baseFunc, arg0)
+    ? partial2ResolveArg0(baseFunc, arg1)
+    : partial2ResolveArg1(baseFunc, arg0)
 }
 
 const thunkify1 = (func, arg0) => () => func(arg0)
@@ -124,11 +124,11 @@ const switchCase3 = funcs => function funcSwitching(...args) {
     const shouldReturnNext = funcs[funcsIndex](...args)
     if (isPromise(shouldReturnNext)) {
       return shouldReturnNext.then(
-        curry3(
+        partial3(
           thunkConditional,
           __,
           thunkify1(
-            curry2(funcApply, funcs[funcsIndex + 1], __),
+            partial2(funcApply, funcs[funcsIndex + 1], __),
             args),
           thunkify3(asyncFuncSwitch, funcs, args, funcsIndex)))
     }

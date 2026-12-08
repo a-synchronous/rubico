@@ -2,8 +2,8 @@ const areAnyValuesPromises = require('./_internal/areAnyValuesPromises')
 const isPromise = require('./_internal/isPromise')
 const promiseAll = require('./_internal/promiseAll')
 const __ = require('./_internal/placeholder')
-const curry2 = require('./_internal/curry2')
-const curryArgs2 = require('./_internal/curryArgs2')
+const partial2 = require('./_internal/partial2')
+const partialArgs2 = require('./_internal/partialArgs2')
 
 // negate(value boolean) -> inverse boolean
 const negate = value => !value
@@ -74,10 +74,10 @@ const not = function (...args) {
   const predicateOrValue = args.pop()
   if (typeof predicateOrValue == 'function') {
     if (args.length == 0) {
-      return curryArgs2(_not, __, predicateOrValue)
+      return partialArgs2(_not, __, predicateOrValue)
     }
     if (areAnyValuesPromises(args)) {
-      return promiseAll(args).then(curry2(_not, __, predicateOrValue))
+      return promiseAll(args).then(partial2(_not, __, predicateOrValue))
     }
     return _not(args, predicateOrValue)
   }

@@ -1,5 +1,5 @@
 const includes = require('./includes')
-const curry2 = require('../_internal/curry2')
+const partial2 = require('../_internal/partial2')
 const __ = require('../_internal/placeholder')
 
 /**
@@ -140,7 +140,7 @@ const isIn = (...args) => {
   if (args.length > 0) {
     return _isIn(args[0], container)
   }
-  return curry2(_isIn, __, container)
+  return partial2(_isIn, __, container)
 }
 
 module.exports = isIn

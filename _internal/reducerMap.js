@@ -1,6 +1,6 @@
 const isPromise = require('./isPromise')
 const __ = require('./placeholder')
-const curry2 = require('./curry2')
+const partial2 = require('./partial2')
 
 /**
  * @name reducerMap
@@ -24,7 +24,7 @@ const reducerMap = (
 ) => function mappingReducer(result, reducerElement) {
   const mappingReducerElement = mapper(reducerElement)
   return isPromise(mappingReducerElement)
-    ? mappingReducerElement.then(curry2(reducer, result, __))
+    ? mappingReducerElement.then(partial2(reducer, result, __))
     : reducer(result, mappingReducerElement)
 }
 

@@ -4,8 +4,8 @@ const reducerFilter = require('./_internal/reducerFilter')
 const reducerFlatMap = require('./_internal/reducerFlatMap')
 const reducerForEach = require('./_internal/reducerForEach')
 const reducerTryCatch = require('./_internal/reducerTryCatch')
-const curry2 = require('./_internal/curry2')
-const curry3 = require('./_internal/curry3')
+const partial2 = require('./_internal/partial2')
+const partial3 = require('./_internal/partial3')
 const __ = require('./_internal/placeholder')
 
 /**
@@ -101,7 +101,7 @@ const Transducer = {}
  *
  */
 Transducer.map = function transducerMap(mapper) {
-  return curry2(reducerMap, __, mapper)
+  return partial2(reducerMap, __, mapper)
 }
 
 /**
@@ -145,7 +145,7 @@ Transducer.map = function transducerMap(mapper) {
  *
  */
 Transducer.filter = function transducerFilter(predicate) {
-  return curry2(reducerFilter, __, predicate)
+  return partial2(reducerFilter, __, predicate)
 }
 
 /**
@@ -184,7 +184,7 @@ Transducer.filter = function transducerFilter(predicate) {
  *
  */
 Transducer.flatMap = function transducerFlatMap(flatMapper) {
-  return curry2(reducerFlatMap, __, flatMapper)
+  return partial2(reducerFlatMap, __, flatMapper)
 }
 
 /**
@@ -221,7 +221,7 @@ Transducer.flatMap = function transducerFlatMap(flatMapper) {
  *
  */
 Transducer.forEach = function transducerForEach(func) {
-  return curry2(reducerForEach, __, func)
+  return partial2(reducerForEach, __, func)
 }
 
 /**
@@ -322,7 +322,7 @@ Transducer.passthrough = function transducerPassthrough(reducer) {
  *
  */
 Transducer.tryCatch = function transducerTryCatch(transducerTryer, catcher) {
-  return curry3(reducerTryCatch, __, transducerTryer, catcher)
+  return partial3(reducerTryCatch, __, transducerTryer, catcher)
 }
 
 module.exports = Transducer

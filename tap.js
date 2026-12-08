@@ -2,10 +2,10 @@ const isPromise = require('./_internal/isPromise')
 const always = require('./_internal/always')
 const thunkifyArgs = require('./_internal/thunkifyArgs')
 const thunkConditional = require('./_internal/thunkConditional')
-const curry2 = require('./_internal/curry2')
-const curry3 = require('./_internal/curry3')
-const curryArgs2 = require('./_internal/curryArgs2')
-const curryArgs3 = require('./_internal/curryArgs3')
+const partial2 = require('./_internal/partial2')
+const partial3 = require('./_internal/partial3')
+const partialArgs2 = require('./_internal/partialArgs2')
+const partialArgs3 = require('./_internal/partialArgs3')
 const __ = require('./_internal/placeholder')
 const areAnyValuesPromises = require('./_internal/areAnyValuesPromises')
 const promiseAll = require('./_internal/promiseAll')
@@ -57,10 +57,10 @@ const _tap = function (args, f) {
 const tap = function (...args) {
   const f = args.pop()
   if (args.length == 0) {
-    return curryArgs2(_tap, __, f)
+    return partialArgs2(_tap, __, f)
   }
   if (areAnyValuesPromises(args)) {
-    return promiseAll(args).then(curry2(_tap, __, f))
+    return promiseAll(args).then(partial2(_tap, __, f))
   }
   return _tap(args, f)
 }
@@ -80,7 +80,7 @@ const tap = function (...args) {
 const _tapIf = function (predicate, f, args) {
   const b = predicate(...args)
   if (isPromise(b)) {
-    return b.then(curry3(
+    return b.then(partial3(
       thunkConditional,
       __,
       thunkifyArgs(tap(f), args),
@@ -139,14 +139,14 @@ const _tapIf = function (predicate, f, args) {
 
 tap.if = function (...args) {
   if (args.length == 2) {
-    return curryArgs3(_tapIf, args[0], args[1], __)
+    return partialArgs3(_tapIf, args[0], args[1], __)
   }
   const argsLength = args.length
   const f = args[argsLength - 1]
   const predicate = args[argsLength - 2]
   const argValues = args.slice(0, -2)
   if (areAnyValuesPromises(argValues)) {
-    return promiseAll(argValues).then(curry3(_tapIf, predicate, f, __))
+    return promiseAll(argValues).then(partial3(_tapIf, predicate, f, __))
   }
   return _tapIf(predicate, f, args)
 }

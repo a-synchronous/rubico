@@ -1,7 +1,7 @@
 const isPromise = require('./isPromise')
 const promiseAll = require('./promiseAll')
 const mapSet = require('./mapSet')
-const curryArity = require('./curryArity')
+const partialArity = require('./partialArity')
 const spread2 = require('./spread2')
 const always = require('./always')
 
@@ -11,7 +11,7 @@ const mapMapEntriesForEachCallback = (
 ) => function callback(value, key) {
   const mapping = mapper([key, value])
   if (isPromise(mapping)) {
-    promises.push(mapping.then(spread2(curryArity(3, mapSet, this, [result]))))
+    promises.push(mapping.then(spread2(partialArity(3, mapSet, this, [result]))))
   } else {
     result.set(mapping[0], mapping[1])
   }

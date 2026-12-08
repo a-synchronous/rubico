@@ -2,9 +2,9 @@ const promiseAll = require('./_internal/promiseAll')
 const isPromise = require('./_internal/isPromise')
 const areAnyValuesPromises = require('./_internal/areAnyValuesPromises')
 const __ = require('./_internal/placeholder')
-const curry2 = require('./_internal/curry2')
-const curry3 = require('./_internal/curry3')
-const curryArgs2 = require('./_internal/curryArgs2')
+const partial2 = require('./_internal/partial2')
+const partial3 = require('./_internal/partial3')
+const partialArgs2 = require('./_internal/partialArgs2')
 const thunkConditional = require('./_internal/thunkConditional')
 const areAllValuesNonfunctions = require('./_internal/areAllValuesNonfunctions')
 const thunkify2 = require('./_internal/thunkify2')
@@ -24,7 +24,7 @@ const areAnyNonfunctionsTruthy = function (predicates, index) {
   while (++index < length) {
     const predicate = predicates[index]
     if (isPromise(predicate)) {
-      return predicate.then(curry3(
+      return predicate.then(partial3(
         thunkConditional,
         __,
         always(true),
@@ -78,7 +78,7 @@ const areAnyPredicatesTruthy = function (args, predicates) {
       predicate = predicate(...args)
     }
     if (isPromise(predicate)) {
-      return predicate.then(curry3(
+      return predicate.then(partial3(
         thunkConditional,
         __,
         always(true),
@@ -204,12 +204,12 @@ const areAnyPredicatesTruthy = function (args, predicates) {
  */
 const or = function (...args) {
   if (typeof args[0] == 'function') {
-    return curryArgs2(areAnyPredicatesTruthy, __, args)
+    return partialArgs2(areAnyPredicatesTruthy, __, args)
   }
   if (typeof args[1] == 'function') {
     const arg = args.shift()
     return isPromise(arg)
-      ? arg.then(curryArgs2(areAnyPredicatesTruthy, __, args))
+      ? arg.then(partialArgs2(areAnyPredicatesTruthy, __, args))
       : areAnyPredicatesTruthy([arg], args)
   }
 
@@ -219,12 +219,12 @@ const or = function (...args) {
   }
 
   if (args.length == 0) {
-    return curryArgs2(areAnyPredicatesTruthy, __, predicatesOrValues)
+    return partialArgs2(areAnyPredicatesTruthy, __, predicatesOrValues)
   }
 
   if (areAnyValuesPromises(args)) {
     return promiseAll(args)
-      .then(curry2(areAnyPredicatesTruthy, __, predicatesOrValues))
+      .then(partial2(areAnyPredicatesTruthy, __, predicatesOrValues))
   }
 
   return areAnyPredicatesTruthy(args, predicatesOrValues)

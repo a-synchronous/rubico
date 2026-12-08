@@ -1,5 +1,5 @@
 const isPromise = require('./isPromise')
-const curry3 = require('./curry3')
+const partial3 = require('./partial3')
 const always = require('./always')
 const thunkify2 = require('./thunkify2')
 const thunkConditional = require('./thunkConditional')
@@ -20,7 +20,7 @@ const nonfunctionsConditional = function (array, index) {
     const predication = array[index],
       value = array[index + 1]
     if (isPromise(predication)) {
-      return predication.then(curry3(
+      return predication.then(partial3(
         thunkConditional,
         __,
         always(value),

@@ -2,7 +2,7 @@ const isPromise = require('./isPromise')
 const promiseAll = require('./promiseAll')
 const always = require('./always')
 const __ = require('./placeholder')
-const curry3 = require('./curry3')
+const partial3 = require('./partial3')
 const callPropUnary = require('./callPropUnary')
 
 /**
@@ -27,7 +27,7 @@ const setMap = function (set, mapper, context) {
   for (const element of set) {
     const resultElement = mapper.call(context, element, element, set)
     if (isPromise(resultElement)) {
-      promises.push(resultElement.then(curry3(callPropUnary, result, 'add', __)))
+      promises.push(resultElement.then(partial3(callPropUnary, result, 'add', __)))
     } else {
       result.add(resultElement)
     }

@@ -2,7 +2,7 @@ const EmptyMap = require('../_internal/EmptyMap')
 const isPromise = require('../_internal/isPromise')
 const reduce = require('../reduce')
 const __ = require('../_internal/placeholder')
-const curry3 = require('../_internal/curry3')
+const partial3 = require('../_internal/partial3')
 
 // (mapOfArrays Map<any=>Array>, key any, element any) => mapOfArrays
 // TODO: benchmark vs mapOfArrays.has(key)
@@ -29,7 +29,7 @@ const groupByResolver = resolver => function groupByResolverReducer(
 ) {
   const key = resolver(element)
   return isPromise(key)
-    ? key.then(curry3(group, mapOfArrays, __, element))
+    ? key.then(partial3(group, mapOfArrays, __, element))
     : group(mapOfArrays, key, element)
 }
 

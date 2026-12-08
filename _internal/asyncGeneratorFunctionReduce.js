@@ -1,7 +1,7 @@
 const funcConcatSync = require('./funcConcatSync')
 const asyncIteratorReduce = require('./asyncIteratorReduce')
 const __ = require('./placeholder')
-const curry3 = require('./curry3')
+const partial3 = require('./partiapartial
 
 /**
  * @name asyncGeneratorFunctionReduce
@@ -19,6 +19,6 @@ const asyncGeneratorFunctionReduce = (
   asyncGeneratorFunction, reducer, result,
 ) => funcConcatSync(
   asyncGeneratorFunction,
-  curry3(asyncIteratorReduce, __, reducer, result))
+  partial3(asyncIteratorReduce, __, reducer, result))
 
 module.exports = asyncGeneratorFunctionReduce

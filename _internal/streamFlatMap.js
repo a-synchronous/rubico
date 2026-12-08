@@ -1,6 +1,6 @@
 const isPromise = require('./isPromise')
 const __ = require('./placeholder')
-const curry2 = require('./curry2')
+const partial2 = require('./partial2')
 const streamFlatExtend = require('./streamFlatExtend')
 const promiseAll = require('./promiseAll')
 
@@ -28,7 +28,7 @@ const streamFlatMap = async function (stream, flatMapper) {
     const monad = flatMapper(element)
     if (isPromise(monad)) {
       const selfDeletingPromise = monad.then(
-        curry2(streamFlatExtend, stream, __)).then(
+        partial2(streamFlatExtend, stream, __)).then(
           () => promises.delete(selfDeletingPromise))
       promises.add(selfDeletingPromise)
     } else {

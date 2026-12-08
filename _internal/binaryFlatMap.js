@@ -2,7 +2,7 @@ const binaryExtend = require('./binaryExtend')
 const arrayFlatten = require('./arrayFlatten')
 const arrayMap = require('./arrayMap')
 const __ = require('./placeholder')
-const curry2 = require('./curry2')
+const partial2 = require('./partial2')
 const bufferAlloc = require('./bufferAlloc')
 const isPromise = require('./isPromise')
 const globalThisHasBuffer = require('./globalThisHasBuffer')
@@ -49,7 +49,7 @@ const arrayJoinToBinary = function (array, init) {
 const arrayFlattenToBinary = function (array, result) {
   const flattened = arrayFlatten(array)
   return isPromise(flattened)
-    ? flattened.then(curry2(arrayJoinToBinary, __, result))
+    ? flattened.then(partial2(arrayJoinToBinary, __, result))
     : arrayJoinToBinary(flattened, result)
 }
 
@@ -77,7 +77,7 @@ const binaryFlatMap = function (binary, flatMapper) {
       ? bufferAlloc(0)
       : new binary.constructor(0)
   return isPromise(monadArray)
-    ? monadArray.then(curry2(arrayFlattenToBinary, __, result))
+    ? monadArray.then(partial2(arrayFlattenToBinary, __, result))
     : arrayFlattenToBinary(monadArray, result)
 }
 

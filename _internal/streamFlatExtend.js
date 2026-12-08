@@ -1,5 +1,5 @@
 const __ = require('./placeholder')
-const curry2 = require('./curry2')
+const partial2 = require('./partial2')
 const isArray = require('./isArray')
 const asyncIteratorForEach = require('./asyncIteratorForEach')
 const isPromise = require('./isPromise')
@@ -31,7 +31,7 @@ const symbolAsyncIterator = require('./symbolAsyncIterator')
  * ```
  */
 const streamFlatExtend = async function (stream, element) {
-  const resultStreamWrite = curry2(streamWrite, stream, __),
+  const resultStreamWrite = partial2(streamWrite, stream, __),
     // resultStreamWriteReducer = (_, subElement) => stream.write(subElement),
     resultStreamWriteReducer = funcConcatSync(getArg1, resultStreamWrite),
     promises = []

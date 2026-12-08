@@ -147,7 +147,7 @@ const {
   eq, gt, lt, gte, lte,
 
   // partial application
-  thunkify, always, curry, __,
+  thunkify, always, partial, __,
 
 } = rubico
 ```

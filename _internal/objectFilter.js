@@ -1,6 +1,6 @@
 const promiseAll = require('./promiseAll')
 const isPromise = require('./isPromise')
-const curry4 = require('./curry4')
+const partial4 = require('./partial4')
 const __ = require('./placeholder')
 const always = require('./always')
 const objectSetIf = require('./objectSetIf')
@@ -24,7 +24,7 @@ const objectFilter = function (object, predicate) {
       shouldIncludeElement = predicate(element, key, object)
     if (isPromise(shouldIncludeElement)) {
       promises.push(shouldIncludeElement.then(
-        curry4(objectSetIf, result, key, object[key], __)))
+        partial4(objectSetIf, result, key, object[key], __)))
     } else if (shouldIncludeElement) {
       result[key] = element
     }

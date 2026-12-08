@@ -1,5 +1,5 @@
 const isPromise = require('./isPromise')
-const curry3 = require('./curry3')
+const partial3 = require('./partial3')
 const __ = require('./placeholder')
 const arrayMap = require('./arrayMap')
 const callPropUnary = require('./callPropUnary')
@@ -25,7 +25,7 @@ const callPropUnary = require('./callPropUnary')
 const stringMap = function (string, mapper, context) {
   const result = arrayMap(string, mapper, context)
   return isPromise(result)
-    ? result.then(curry3(callPropUnary, __, 'join', ''))
+    ? result.then(partial3(callPropUnary, __, 'join', ''))
     : result.join('')
 }
 

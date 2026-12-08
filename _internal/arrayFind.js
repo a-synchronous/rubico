@@ -1,6 +1,6 @@
 const isPromise = require('./isPromise')
 const __ = require('./placeholder')
-const curry3 = require('./curry3')
+const partial3 = require('./partial3')
 const thunkify3 = require('./thunkify3')
 const thunkConditional = require('./thunkConditional')
 const always = require('./always')
@@ -53,7 +53,7 @@ const arrayFind = function (array, predicate) {
     const element = array[index],
       predication = predicate(element)
     if (isPromise(predication)) {
-      return predication.then(curry3(
+      return predication.then(partial3(
         thunkConditional,
         __,
         always(element),

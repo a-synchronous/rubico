@@ -1,5 +1,5 @@
 const isArray = require('../_internal/isArray')
-const curry2 = require('../_internal/curry2')
+const partial2 = require('../_internal/partial2')
 const __ = require('../_internal/placeholder')
 
 /**
@@ -151,7 +151,7 @@ function _defaultsDeep(data, defaults) {
  */
 function defaultsDeep(...args) {
   if (args.length == 1) {
-    return curry2(_defaultsDeep, __, args[0])
+    return partial2(_defaultsDeep, __, args[0])
   }
   if (args.length == 2) {
     return _defaultsDeep(...args)

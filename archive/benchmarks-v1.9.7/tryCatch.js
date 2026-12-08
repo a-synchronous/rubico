@@ -14,55 +14,55 @@ const tryCatch2 = (tryer, catcher) => function tryCatcher(...args) {
   }
 }
 
-// argument resolver for curry3
-const curry3ResolveArg0 = (
+// argument resolver for partial3
+const partial3ResolveArg0 = (
   baseFunc, arg1, arg2,
 ) => function arg0Resolver(arg0) {
   return baseFunc(arg0, arg1, arg2)
 }
 
-// argument resolver for curry3
-const curry3ResolveArg1 = (
+// argument resolver for partial3
+const partial3ResolveArg1 = (
   baseFunc, arg0, arg2,
 ) => function arg1Resolver(arg1) {
   return baseFunc(arg0, arg1, arg2)
 }
 
-// argument resolver for curry3
-const curry3ResolveArg2 = (
+// argument resolver for partial3
+const partial3ResolveArg2 = (
   baseFunc, arg0, arg1,
 ) => function arg2Resolver(arg2) {
   return baseFunc(arg0, arg1, arg2)
 }
 
 /**
- * @name curry3
+ * @name partial3
  *
  * @synopsis
  * __ = Symbol('placeholder')
  *
- * curry3(
+ * partial3(
  *   baseFunc function,
  *   arg0 __|any,
  *   arg1 __|any,
  *   arg2 __|any
  * ) -> function
  */
-const curry3 = function (baseFunc, arg0, arg1, arg2) {
+const partial3 = function (baseFunc, arg0, arg1, arg2) {
   if (arg0 == __) {
-    return curry3ResolveArg0(baseFunc, arg1, arg2)
+    return partial3ResolveArg0(baseFunc, arg1, arg2)
   }
   if (arg1 == __) {
-    return curry3ResolveArg1(baseFunc, arg0, arg2)
+    return partial3ResolveArg1(baseFunc, arg0, arg2)
   }
-  return curry3ResolveArg2(baseFunc, arg0, arg1)
+  return partial3ResolveArg2(baseFunc, arg0, arg1)
 }
 
 const tryCatch3 = (tryer, catcher) => function tryCatcher(...args) {
   try {
     const result = tryer(...args)
     return isPromise(result)
-      ? result.catch(curry3(catcherApply, catcher, __, args))
+      ? result.catch(partial3(catcherApply, catcher, __, args))
       : result
   } catch (err) {
     return catcher(err, ...args)

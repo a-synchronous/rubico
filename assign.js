@@ -1,15 +1,15 @@
 const isPromise = require('./_internal/isPromise')
 const objectAssign = require('./_internal/objectAssign')
 const __ = require('./_internal/placeholder')
-const curry2 = require('./_internal/curry2')
-const curry3 = require('./_internal/curry3')
+const partial2 = require('./_internal/partial2')
+const partial3 = require('./_internal/partial3')
 const functionObjectAll = require('./_internal/functionObjectAll')
 
 // _assign(object Object, funcs Object<function>) -> Promise|Object
 const _assign = function (object, funcs) {
   const result = functionObjectAll(funcs, [object])
   return isPromise(result)
-    ? result.then(curry3(objectAssign, {}, object, __))
+    ? result.then(partial3(objectAssign, {}, object, __))
     : ({ ...object, ...result })
 }
 
@@ -87,10 +87,10 @@ const _assign = function (object, funcs) {
  */
 const assign = function (arg0, arg1) {
   if (arg1 == null) {
-    return curry2(_assign, __, arg0)
+    return partial2(_assign, __, arg0)
   }
   return isPromise(arg0)
-    ? arg0.then(curry2(_assign, __, arg1))
+    ? arg0.then(partial2(_assign, __, arg1))
     : _assign(arg0, arg1)
 }
 

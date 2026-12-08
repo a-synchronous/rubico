@@ -1,4 +1,4 @@
-const curry2 = require('./_internal/curry2')
+const partial2 = require('./_internal/partial2')
 const __ = require('./_internal/placeholder')
 const isPromise = require('./_internal/isPromise')
 const promiseAll = require('./_internal/promiseAll')
@@ -80,7 +80,7 @@ const compose = function (...args) {
   }
 
   if (areAnyValuesPromises(args)) {
-    return promiseAll(args).then(curry2(funcApply, composition, __))
+    return promiseAll(args).then(partial2(funcApply, composition, __))
   }
 
   return composition(...args)
