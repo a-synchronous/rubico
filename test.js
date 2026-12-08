@@ -3716,9 +3716,10 @@ flatMap(
       it('provides index/key and reference to original collection to the callback function', async () => {
         {
           const variables = []
-          forEach([1, 2, 3, 4, 5], (value, index, array) => {
+          const result = forEach([1, 2, 3, 4, 5], (value, index, array) => {
             variables.push([value, index, array])
           })
+          assert.deepEqual(result, [1, 2, 3, 4, 5])
           assert.deepEqual(variables, [
             [1, 0, [1, 2, 3, 4, 5]],
             [2, 1, [1, 2, 3, 4, 5]],
@@ -3730,13 +3731,78 @@ flatMap(
 
         {
           const variables = []
-          forEach({ a: 1, b: 2, c: 3 }, (value, key, object) => {
+          const result = forEach({ a: 1, b: 2, c: 3 }, (value, key, object) => {
             variables.push([value, key, object])
           })
+          assert.deepEqual(result, { a: 1, b: 2, c: 3 })
           assert.deepEqual(variables, [
             [1, 'a', { a: 1, b: 2, c: 3 }],
             [2, 'b', { a: 1, b: 2, c: 3 }],
             [3, 'c', { a: 1, b: 2, c: 3 }],
+          ])
+        }
+
+        {
+          const variables = []
+          const m = new Map()
+          m.set("a", 1)
+          m.set("b", 2)
+          m.set("c", 3)
+          const result = forEach(m, (value, key, object) => {
+            variables.push([value, key, object])
+          })
+          assert.deepEqual(result, m)
+          assert.deepEqual(variables, [
+            [1, 'a', m],
+            [2, 'b', m],
+            [3, 'c', m],
+          ])
+        }
+      })
+
+      it('provides index/key and reference to original collection to the async callback function', async () => {
+        {
+          const variables = []
+          const result = await forEach([1, 2, 3, 4, 5], async (value, index, array) => {
+            variables.push([value, index, array])
+          })
+          assert.deepEqual(result, [1, 2, 3, 4, 5])
+          assert.deepEqual(variables, [
+            [1, 0, [1, 2, 3, 4, 5]],
+            [2, 1, [1, 2, 3, 4, 5]],
+            [3, 2, [1, 2, 3, 4, 5]],
+            [4, 3, [1, 2, 3, 4, 5]],
+            [5, 4, [1, 2, 3, 4, 5]],
+          ])
+        }
+
+        {
+          const variables = []
+          const result = await forEach({ a: 1, b: 2, c: 3 }, async (value, key, object) => {
+            variables.push([value, key, object])
+          })
+          assert.deepEqual(result, { a: 1, b: 2, c: 3 })
+          assert.deepEqual(variables, [
+            [1, 'a', { a: 1, b: 2, c: 3 }],
+            [2, 'b', { a: 1, b: 2, c: 3 }],
+            [3, 'c', { a: 1, b: 2, c: 3 }],
+          ])
+        }
+
+        {
+          const variables = []
+          const m = new Map()
+          m.set("a", 1)
+          m.set("b", 2)
+          m.set("c", 3)
+          const result = await forEach(m, async (value, key, object) => {
+            variables.push([value, key, object])
+          })
+          assert.deepEqual(result, m)
+          assert.deepEqual(variables, [
+            [1, 'a', m],
+            [2, 'b', m],
+            [3, 'c', m],
           ])
         }
       })
@@ -3757,11 +3823,13 @@ flatMap(
       const addTotal = number => (total += number),
         variadicAsyncAddTotal = number => number % 2 == 1 ? (total += number) : Promise.resolve(total += number)
 
-      const ThunkAssertion = (
+      const ForEachThunkAssertion = (
         func, value, asserter,
-      ) => function thunkAssertion() {
+      ) => function _ForEachThunkAssertion() {
         it(`${func.name}(${util.inspect(value)}) - ${asserter}`, async () => {
-          await asserter(await func(value))
+          const result = await func(value)
+          assert(result != null)
+          await asserter(result)
         })
       }
 
@@ -3773,66 +3841,66 @@ flatMap(
       }
 
       const thunkAssertions = [
-        ThunkAssertion(forEach(addTotal), [1, 2, 3, 4, 5], result => {
+        ForEachThunkAssertion(forEach(addTotal), [1, 2, 3, 4, 5], result => {
           assert.deepEqual(result, [1, 2, 3, 4, 5])
           assert.strictEqual(total, 15)
           total = 0
         }),
 
-        ThunkAssertion(forEach(async(addTotal)), [1, 2, 3, 4, 5], result => {
+        ForEachThunkAssertion(forEach(async(addTotal)), [1, 2, 3, 4, 5], result => {
           assert.deepEqual(result, [1, 2, 3, 4, 5])
           assert.strictEqual(total, 15)
           total = 0
         }),
 
-        ThunkAssertion(forEach(variadicAsyncAddTotal), [1, 2, 3, 4, 5], result => {
+        ForEachThunkAssertion(forEach(variadicAsyncAddTotal), [1, 2, 3, 4, 5], result => {
           assert.deepEqual(result, [1, 2, 3, 4, 5])
           assert.strictEqual(total, 15)
           total = 0
         }),
 
-        ThunkAssertion(forEach(addTotal), numbersGenerator(), result => {
+        ForEachThunkAssertion(forEach(addTotal), numbersGenerator(), result => {
           assert.deepEqual([...result], [])
           assert.strictEqual(total, 15)
           total = 0
         }),
 
-        ThunkAssertion(forEach(async(addTotal)), numbersGenerator(), result => {
+        ForEachThunkAssertion(forEach(async(addTotal)), numbersGenerator(), result => {
           assert.deepEqual([...result], [])
           assert.strictEqual(total, 15)
           total = 0
         }),
-        ThunkAssertion(forEach(variadicAsyncAddTotal), numbersGenerator(), result => {
+        ForEachThunkAssertion(forEach(variadicAsyncAddTotal), numbersGenerator(), result => {
           assert.deepEqual([...result], [])
           assert.strictEqual(total, 15)
           total = 0
         }),
-        ThunkAssertion(forEach(addTotal), numbersAsyncGenerator(), async result => {
+        ForEachThunkAssertion(forEach(addTotal), numbersAsyncGenerator(), async result => {
           assert.deepEqual(await asyncIteratorToArray(result), [])
           assert.strictEqual(total, 15)
           total = 0
         }),
-        ThunkAssertion(forEach(async(addTotal)), numbersAsyncGenerator(), async result => {
+        ForEachThunkAssertion(forEach(async(addTotal)), numbersAsyncGenerator(), async result => {
           assert.deepEqual(await asyncIteratorToArray(result), [])
           assert.strictEqual(total, 15)
           total = 0
         }),
-        ThunkAssertion(forEach(variadicAsyncAddTotal), numbersAsyncGenerator(), async result => {
+        ForEachThunkAssertion(forEach(variadicAsyncAddTotal), numbersAsyncGenerator(), async result => {
           assert.deepEqual(await asyncIteratorToArray(result), [])
           assert.strictEqual(total, 15)
           total = 0
         }),
-        ThunkAssertion(forEach(addTotal), { a: 1, b: 2, c: 3, d: 4, e: 5 }, result => {
+        ForEachThunkAssertion(forEach(addTotal), { a: 1, b: 2, c: 3, d: 4, e: 5 }, result => {
           assert.deepEqual(result, { a: 1, b: 2, c: 3, d: 4, e: 5 })
           assert.strictEqual(total, 15)
           total = 0
         }),
-        ThunkAssertion(forEach(async(addTotal)), { a: 1, b: 2, c: 3, d: 4, e: 5 }, result => {
+        ForEachThunkAssertion(forEach(async(addTotal)), { a: 1, b: 2, c: 3, d: 4, e: 5 }, result => {
           assert.deepEqual(result, { a: 1, b: 2, c: 3, d: 4, e: 5 })
           assert.strictEqual(total, 15)
           total = 0
         }),
-        ThunkAssertion(forEach(variadicAsyncAddTotal), { a: 1, b: 2, c: 3, d: 4, e: 5 }, result => {
+        ForEachThunkAssertion(forEach(variadicAsyncAddTotal), { a: 1, b: 2, c: 3, d: 4, e: 5 }, result => {
           assert.deepEqual(result, { a: 1, b: 2, c: 3, d: 4, e: 5 })
           assert.strictEqual(total, 15)
           total = 0

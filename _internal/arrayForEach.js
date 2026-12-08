@@ -7,17 +7,11 @@ const always = require('./always')
  *
  * @synopsis
  * ```coffeescript [specscript]
- * var T any,
- *   array Array<T>,
- *   callback T=>()
- *
- * arrayForEach(array, callback) -> ()
+ * arrayForEach(array Array, callback function) -> array Array
  * ```
  *
  * @description
- * Call a callback for each element of an iterator. Return a promise if any executions are asynchronous.
- *
- * Note: iterator is consumed
+ * Call a callback function for each element of an array. Return a promise if any executions are asynchronous.
  */
 const arrayForEach = function (array, callback) {
   const length = array.length,

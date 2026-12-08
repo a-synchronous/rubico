@@ -5,6 +5,7 @@ const isArray = require('./_internal/isArray')
 const isGeneratorFunction = require('./_internal/isGeneratorFunction')
 const isAsyncGeneratorFunction = require('./_internal/isAsyncGeneratorFunction')
 const arrayForEach = require('./_internal/arrayForEach')
+const mapForEach = require('./_internal/mapForEach')
 const objectForEach = require('./_internal/objectForEach')
 const iteratorForEach = require('./_internal/iteratorForEach')
 const asyncIteratorForEach = require('./_internal/asyncIteratorForEach')
@@ -23,6 +24,9 @@ const _forEach = function (collection, callback) {
   }
   if (collection == null) {
     return collection
+  }
+  if (collection.constructor == Map) {
+    return mapForEach(collection, callback)
   }
   if (typeof collection[symbolIterator] == 'function') {
     return iteratorForEach(collection[symbolIterator](), callback)
