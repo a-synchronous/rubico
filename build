@@ -3,6 +3,7 @@
 require('./global')
 const rubico = require('./rubico')
 const x = require('./x')
+const rubicoArray = require('./array')
 const Transducer = require('./Transducer')
 const rubicoVersion = require('./package.json').version
 const fs = require('fs')
@@ -115,6 +116,7 @@ const build = pipe([
     noop,
   )),
   tap(thunkify(fs.promises.mkdir, `${__dirname}/dist/x`, { recursive: true })),
+  tap(thunkify(fs.promises.mkdir, `${__dirname}/dist/array`, { recursive: true })),
 
   function createBundles() {
     const bundles = []
@@ -195,6 +197,46 @@ const build = pipe([
         type: 'esm',
         path,
         distPath: `${__dirname}/x/${functionName}.mjs`,
+      })
+    }
+
+    for (const functionName of Object.keys(rubicoArray)) {
+      const path = `${__dirname}/array/${functionName}.js`
+      bundles.push({
+        name: functionName,
+        type: 'cjs',
+        path,
+        distPath: `${__dirname}/dist/array/${functionName}.js`,
+      })
+      bundles.push({
+        name: functionName,
+        type: 'cjs-minified',
+        path,
+        distPath: `${__dirname}/dist/array/${functionName}.min.js`,
+      })
+      bundles.push({
+        name: functionName,
+        type: 'esm',
+        path,
+        distPath: `${__dirname}/dist/array/${functionName}.es.js`,
+      })
+      bundles.push({
+        name: functionName,
+        type: 'esm-minified',
+        path,
+        distPath: `${__dirname}/dist/array/${functionName}.es.min.js`,
+      })
+      bundles.push({
+        name: functionName,
+        type: 'esm',
+        path,
+        distPath: `${__dirname}/dist/array/${functionName}.mjs`,
+      })
+      bundles.push({
+        name: functionName,
+        type: 'esm',
+        path,
+        distPath: `${__dirname}/array/${functionName}.mjs`,
       })
     }
 
