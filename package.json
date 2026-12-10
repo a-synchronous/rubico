@@ -5,6 +5,7 @@
   "author": "Richard Tong",
   "license": "CFOSS",
   "main": "index.js",
+  "module": "dist/rubico.es.js",
   "repository": {
     "type": "git",
     "url": "github:a-synchronous/rubico"
