@@ -4785,6 +4785,12 @@ flatMap(
   })
 
   describe('eq', () => {
+    it('eq(f, g)(x) gives x to both resolvers', async () => {
+      ase(eq(get('a'), get('b'))({ a: 1, b: 1 }), true)
+      ase(eq(get('a'), get('b'))({ a: 1, b: 2 }), false)
+      ase(pipe([eq(get('a'), get('b'))])({ a: 1, b: 1 }), true)
+      ase(await eq(Promise.resolve({ a: 1, b: 1 }), get('a'), get('b')), true)
+    })
     it("eq(promise, resolver)", async () => {
       const x = eq(Promise.resolve(1), x => x)
       const p = x(1)
@@ -4858,6 +4864,12 @@ flatMap(
   })
 
   describe('gt', () => {
+    it('gt(f, g)(x) gives x to both resolvers', async () => {
+      ase(gt(get('a'), get('b'))({ a: 2, b: 1 }), true)
+      ase(gt(get('a'), get('b'))({ a: 1, b: 1 }), false)
+      ase(pipe([gt(get('a'), get('b'))])({ a: 2, b: 1 }), true)
+      ase(await gt(Promise.resolve({ a: 2, b: 1 }), get('a'), get('b')), true)
+    })
     it("gt(promise, resolver)", async () => {
       const x = gt(Promise.resolve(2), x => x)
       const p = x(1)
@@ -4927,6 +4939,12 @@ flatMap(
   })
 
   describe('lt', () => {
+    it('lt(f, g)(x) gives x to both resolvers', async () => {
+      ase(lt(get('a'), get('b'))({ a: 1, b: 2 }), true)
+      ase(lt(get('a'), get('b'))({ a: 1, b: 1 }), false)
+      ase(pipe([lt(get('a'), get('b'))])({ a: 1, b: 2 }), true)
+      ase(await lt(Promise.resolve({ a: 1, b: 2 }), get('a'), get('b')), true)
+    })
     it("lt(promise, resolver)", async () => {
       const x = lt(Promise.resolve(0), x => x)
       const p = x(1)
@@ -4996,6 +5014,12 @@ flatMap(
   })
 
   describe('gte', () => {
+    it('gte(f, g)(x) gives x to both resolvers', async () => {
+      ase(gte(get('a'), get('b'))({ a: 1, b: 1 }), true)
+      ase(gte(get('a'), get('b'))({ a: 1, b: 2 }), false)
+      ase(pipe([gte(get('a'), get('b'))])({ a: 1, b: 1 }), true)
+      ase(await gte(Promise.resolve({ a: 1, b: 1 }), get('a'), get('b')), true)
+    })
     it("gte(promise, resolver)", async () => {
       const x = gte(Promise.resolve(1), x => x)
       const p = x(1)
@@ -5065,6 +5089,12 @@ flatMap(
   })
 
   describe('lte', () => {
+    it('lte(f, g)(x) gives x to both resolvers', async () => {
+      ase(lte(get('a'), get('b'))({ a: 1, b: 1 }), true)
+      ase(lte(get('a'), get('b'))({ a: 2, b: 1 }), false)
+      ase(pipe([lte(get('a'), get('b'))])({ a: 1, b: 1 }), true)
+      ase(await lte(Promise.resolve({ a: 1, b: 1 }), get('a'), get('b')), true)
+    })
     it("lte(promise, resolver)", async () => {
       const x = lte(Promise.resolve(1), x => x)
       const p = x(1)
